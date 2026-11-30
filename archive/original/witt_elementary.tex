@@ -1,0 +1,666 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[letterpaper,top=25mm,bottom=24mm,left=30mm,right=30mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage[shortlabels]{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{booktabs}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\textsc{D. Lin}}\fancyhead[R]{\small\textit{Commuting projectors and Lagrangian algebras}}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{.35pt}
+\hypersetup{pdftitle={Lagrangian algebras in the sector theory of two-dimensional commuting projectors},pdfauthor={Dehao Lin}}
+\setlength{\parindent}{1.1em}
+\setlist[enumerate]{leftmargin=*,topsep=4pt,itemsep=2pt}
+\setcounter{tocdepth}{2}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\FPdim}{FPdim}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Ad}{Ad}
+\newcommand{\A}{\mathfrak A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Vac}{\Omega}
+\newcommand{\VectCat}{\mathrm{Vec}}
+\newcommand{\Irr}{\operatorname{Irr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\ol}[1]{\overline{#1}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\begin{document}
+\title{Lagrangian algebras in the sector theory of\texorpdfstring{\\}{ }two-dimensional commuting projectors}
+\author{Dehao Lin}
+\date{}
+\maketitle
+\begin{abstract}
+We prove that the full modular sector category of a periodic two-dimensional commuting-projector spin Hamiltonian is an ordinary Drinfeld center under square local topological order and a uniformly bounded, nonzero ground-space dimension on compatible tori. For each pure local limit of torus ground states with the stated sector category, we construct a Lagrangian algebra whose simple multiplicities count boundary preparations of bulk charges. Finite annular measurements bound the number of charge types. Replacing one half-plane by a chain of finite path spaces preserves every spin on the opposite side. Moving one charge above or below the cut then expresses the relative evaluation of a simple local module as a sum of products of independent endpoint operations. Right-module linearity forces that module to be the regular module. The resulting equivalence with the center is unitary and braided.
+\end{abstract}
+
+\section{The center question}\label{s:intro}
+For $K\subset\Z^2$ finite, put $\A(K)=\bigotimes_{x\in K}B(h_x)$, and let $\A$ be the norm completion of the local matrices. Fix a periodic interaction of orthogonal projections $P_j\in\A$ with finitely many types, bounded diameter $r$ and bounded-dimensional spins per translation cell. All $P_j$ commute. A fixed finite blocking is allowed. Use $P_U$ for the product of all checks supported entirely in $U$. On a compatible square torus of side $L$ write $P_L$ for the product of all checks, so its range is the frustration-free ground space of $H_L=\sum_j(1-P_j)$. We use the sup metric, increasing a range or buffer by a fixed integer as needed.
+
+\begin{theorem}\label{th:main}
+Suppose that $0<\operatorname{rank} P_L\le g$ for some $g<\infty$ on every sufficiently large compatible square torus. Suppose there are $c>0$ and a fixed interaction buffer such that every contractible square $K$ of side at most $cL$ satisfies
+\begin{align}
+ P_L O P_L&=z_L(O)P_L \quad (O\in\A(K)),\label{eq:tqo1}\\
+ \ker\Tr_{K^+\setminus K}P_{K^+}
+ &=\ker\Tr_{K^c}P_L ,\label{eq:tqo2}
+\end{align}
+where $K^+$ is the buffered square. Let $\omega$ be any pure frustration-free infinite-plane local limit of torus ground states. Suppose that its entire category $\C$ of transportable cone-localized sectors of finite statistical dimension is a unitary modular tensor category. Localization means unitary equivalence with the vacuum on the complement of each possible localization cone. Then $\C$ contains a connected commutative separable algebra $A$ such that
+\begin{equation}\label{eq:target}
+               \FPdim(A)^2=\FPdim(\C).
+\end{equation}
+There is a unitary fusion category $\F$ whose ordinary Drinfeld center $Z(\F)$ is unitarily braided equivalent to $\C$.
+\end{theorem}
+
+A Levin--Wen Hamiltonian starts with a unitary fusion category $\F$. Its bulk particles have the fusion and braiding of the center $Z(\F)$ \cite{LW,BKI,BKII}. The converse question starts with a Hamiltonian whose only prescribed local data are mutually commuting projections. A class in the Witt group measures the obstruction to realizing a nondegenerate braided category as a center \cite{DMNO}. The vanishing of the thermal Hall response for commuting projectors \cite{KS} supplies a different obstruction. The Witt class also depends on how charges fuse and braid.
+
+The hypotheses \eqref{eq:tqo1}--\eqref{eq:tqo2} are the square versions of TQO-1 and TQO-2 of Bravyi, Hastings and Michalakis \cite[Sec.~2.2]{BHM}. The tensor unit of a unitary modular tensor category is simple. An algebra satisfying \eqref{eq:target} and the conditions in the theorem is called Lagrangian. Its local modules form $\VectCat$ \cite{DMNO}. This algebraic criterion lets us work directly with particle statistics. Levin--Wen models supply a basic example. Kim and Ranard derive a state classification under entanglement-bootstrap and gappable-boundary conditions \cite{KR}. Ogata relates bulk sectors to a category with asymptotic half-braidings using boundary hypotheses \cite{OgB}. Boundary-net reconstruction with strict duality, local alignment and charge-transporter generation is studied in \cite{HJJY}. Here the boundary and the local operator spaces on it will be constructed from the square conditions.
+
+Sections~\ref{s:disks}--\ref{s:statistics} first identify a bulk charge by the matrices seen when finitely many checks are omitted. Marking a line in each charge block lets us move the corresponding particle by local unitaries. Sending one member of a neutral pair to infinity identifies these finite transport matrices, including their counterclockwise exchange, with the given cone sectors.
+
+Section~\ref{s:wall} cuts the plane horizontally. The lower side keeps every original spin. An interval on the upper side carries matrices on paths with fixed endpoint labels. In a recurrent ground state, let $H(X)$ be the space of ways to prepare a marked charge $X$ below the cut. Spatially separated preparations give an isometry $H(X)\otimes H(Y)\to H(XY)$. Section~\ref{s:prepare} represents $H$ by an object $A$. In this representation, a product of preparations is composition with the adjoint of multiplication on $A$.
+
+To determine its local modules, prepare a pair $X,Y$ and carry $Y$ between the same endpoints by two routes, one on each side of the cut (Fig.~\ref{fig:two}). An observable in the intervening gap can create a stationary marked charge, called a \emph{spectator}. For the relative evaluation of a local module, the two routes agree on each resulting vector. Section~\ref{s:screen} uses this agreement to write the evaluation as a sum of products of separate endpoint operators. Right-module linearity on the $Y$ leg gives a nonzero module map from any simple local module to $A$.
+
+\section{Local measurements and erased disks}\label{s:disks}
+For a commuting family of checks retained on a region, write $Q$ for its common satisfied projection and $\mathscr P$ for the check dephasing on local observables. Dephasing a check $P$ sends $O$ to $POP+(1-P)O(1-P)$. The maps commute, and one can omit all checks disjoint from the original support of $O$ by applying them first. The result $\mathscr P(O)$ commutes with every retained check and is supported within one range of $O$. It has the same compression as $O$ on $Q$. On quasi-local operators $\mathscr P$ extends by contractivity.
+
+\begin{lemma}[Buffered erasure]\label{lem:erase}
+There is a fixed enlargement $K\subset B$ such that, for every finite square $K$ and every $O\in\A(K)$,
+\begin{equation}\label{eq:erasure}
+                  P_BOP_B=\omega(O)P_B.
+\end{equation}
+The plane frustration-free state is unique. More generally, when no retained check meets both $U,V$, compression on their joint satisfied space obeys $QO_UO_VQ=QO_UQO_VQ$. In the vacuum, disjoint supports with no common touching check have product expectations.
+\end{lemma}
+\begin{proof}
+Take a torus large enough to apply both square conditions to the one-range enlargement $K'$. The dephased operator commutes with $P_L$, so $(\mathscr P(O)-z_L(O))P_L=0$. The positive square of this difference has zero expectation in the reduction of $P_L$ to $K'$. Equality of support projections in \eqref{eq:tqo2} transfers the vanishing to the local code $P_{(K')^+}$, as in \cite[Corollary~2.1]{BHM}. Undoing dephasing inside its compression gives \eqref{eq:erasure}. Since the local code is nonzero, its normalized trace determines the scalar independently of the chosen large torus. Every plane frustration-free state has these local expectations. In particular the given pure state has them. For the product identity, insert, just before $O_V$, all projections of checks meeting $V$. Their product commutes with $O_U$. All other checks already fix $O_VQ$, giving the asserted insertion. To deduce the expectation identity for arbitrary finite shapes, choose an encompassing square on a sufficiently large torus and use \eqref{eq:tqo1} separately on both factors.
+\end{proof}
+
+Let $W:\mathcal K\hookrightarrow h_E\otimes h_D$ be an isometric code inclusion with finite physical factors. Write $\mathcal T(E)=W^*(B(h_E)\otimes1)W$. For every algebra $\mathscr L\subseteq\mathcal T(E)'$ there is a single physical $*$-representation $s:\mathscr L\to B(h_D)$ with $(1\otimes s(T))W=WT$. Indeed, set $K_i=(\langle i|\otimes1)W$ and define $s(T)\sum_iK_i v_i=\sum_i K_i T v_i$. The Gram matrix $[K_i^*K_j]$ commutes with the diagonal action of $T$ and $T^*$. Hence its kernel is invariant, and the rule is well defined, multiplicative and adjoint preserving. Extend by zero off the span. We call this operation complementary cleaning.
+
+\begin{lemma}[Size of a decodable algebra]\label{lem:size}
+Suppose $\mathscr L\simeq\bigoplus_iM_{k_i}$ on a code has exact physical representatives as a $*$-algebra on $AC$. If $W^*(O_A\otimes1)W$ is scalar for every $O_A$, then
+\begin{equation}\label{eq:cap}
+                    \sum_i k_i^2\le(\dim h_C)^2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $d=\dim h_C$. Conjugate a physical representative $s(x)$ by the $d^2$ finite Weyl unitaries on $h_C$ and average. The result acts only on $A$ and therefore compresses to $\varphi(x)1$ for a positive linear functional $\varphi$ with $\varphi(1)\le1$. The identity summand of the average represents $x$. Every other summand is completely positive after compression, so $x\mapsto\varphi(x)1-d^{-2}x$ is completely positive on the logical algebra. In a block $M_k$ evaluate this map on the positive block matrix $[e_{ij}]_{i,j=1}^k$ of matrix units and compress the output to one copy of its defining representation. Testing on $k^{-1/2}\sum_i e_i\otimes e_i$ gives
+\[
+              \frac{\varphi(1_{M_k})}{k}-\frac{k}{d^2}\ge0 .
+\]
+Sum over the blocks to get \eqref{eq:cap}.
+\end{proof}
+
+\section{Charge spaces from finite sets of missing checks}\label{s:charges}
+In an irreducible plane representation $\pi$ write $Q_{\pi,S}=\bigwedge_{j\notin S}\pi(P_j)$ for a finite set $S$ of omitted checks. We call the equivalence class of $\pi$ a finite-defect type if $Q_{\pi,S}\ne0$ for some $S$. A syndrome specifies the eigenvalues of the finitely many omitted checks as well. A \emph{marker} for a charge will be an actual local projection inducing one specified line in one type and zero in the other types.
+
+\begin{proposition}[Finite puncture algebras]\label{pr:def}
+If $S$ lies in $s$ squares of radius $a$, the algebra
+\begin{equation}\label{eq:def}
+   L_S=\bigoplus_{[\pi]:Q_{\pi,S}\ne0}\End(Q_{\pi,S}\HH_\pi)
+\end{equation}
+has dimension bounded in terms of $s,a$ and the interaction. Every matrix in \eqref{eq:def} has a finite physical representative commuting with all retained checks. Any fixed identity among representatives holds already on a sufficiently large finite open square with the same omitted checks.
+\end{proposition}
+\begin{proof}
+Enclose the holes well inside $D=[-n,n]^2$ and work on $U=[-4n,4n]^2$ with joint open code $Q$. Around each hole coordinate and each boundary coordinate of $D$ put horizontal and vertical bands of half-width $w$ much larger than $a$, $r$ and the erasure buffer. Merge bands in the same coordinate separated by less than $10(r+1)$. The count and widths of the merged bands are bounded in terms of $s,a$. The rectangles left between bands form a set $M$ of mutually separated faces. Each face is correctable on $Q$ by \eqref{eq:erasure}. Keep the longer coordinate interval fixed when extending the rectangle into a square: its buffered projection in that coordinate avoids every hole, and $U$ accommodates the transverse extension. The same argument applies to the straight strip portions $A$ between band intersections. Remove from each end of a strip more than $2r$ sites and place these and all band intersections in $C$. Absorb any short strip of length comparable with the maximal band width into $C$. Thus $D\setminus M=A\cup C$, the pieces of $A$ are mutually separated, and $|C|$ is bounded independently of $n$ and of the hole separations. Lemma~\ref{lem:erase} makes both unions $M$ and $A$ correctable.
+
+Let $F=U\setminus D$. No check meets $M$ and $F$, so $\mathcal T(M\cup F)=\mathcal T(F)$ by the same insertion. The compression to $Q$ of the algebra of retained-check invariants supported in $D$ commutes with $\mathcal T(F)$. Complementary cleaning puts its whole action on $A\cup C$. Lemma~\ref{lem:size} bounds its dimension by $(\dim h_C)^2$. On the direct sum of all inequivalent irreducibles with a nonzero $S$-space, the action on their joint satisfied spaces is a quotient of this finite open action. These images increase with $D$ and have bounded integer dimension. They stabilize in a finite algebra. Since dephasing every local observable preserves its compression, irreducibility, disjointness of inequivalent irreducibles and the bicommutant theorem make the stabilized algebra weakly dense in the product of the full corners in \eqref{eq:def}. It is already weakly closed. The stabilizing finite matrix quotient has a $*$-homomorphic section, formed by retaining the simple summands which survive.
+
+For a fixed local algebra of invariants the open-code kernels increase through ideals and stabilize. A simple summand present on arbitrarily large open squares occurs globally. Choose on each such square a state satisfying its central projection and all retained checks. By compactness the same requirements determine a nonempty closed face of the plane state space, with a pure extreme point. Its Gelfand--Naimark--Segal (GNS) representation contains the summand. Thus the stable kernel equals the global kernel. We call an open square on which a given identity already holds a \emph{finite certificate} for that identity.
+\end{proof}
+
+\begin{proposition}[Finiteness of charge types]\label{pr:types}
+There are only finitely many finite-defect types over all finite sets of omitted checks. A common finite-index translation sublattice fixes them individually.
+\end{proposition}
+\begin{proof}
+Fix $S$ and realize its whole algebra in a disk. For a sufficiently large square $I$ about that disk, form a shell $J=I^{+b}\setminus I$, $b>r$, and let $F$ be the remaining part of a much larger open square. Each central element of $L_S$ commutes with compressions of all operators in $I$ by dephasing and Proposition~\ref{pr:def}, using one common finite certificate for a matrix basis. Its representative also commutes on the code with compressed $F$-operators. Their products span $\mathcal T(I\cup F)$ by separation. Complementary cleaning therefore represents the center on $J$. Dephase and enlarge $J$ by one range. Its invariant algebra maps into the center because its support avoids the fixed representatives of $L_S$. Its image contains the center, so a finite matrix section gives actual, mutually orthogonal central markers on the enlarged shell.
+
+For any finite list of inequivalent types use the union of their witnessing sets as $S$. Measure their markers on a thin square ring of radius $R$ well outside $S$. Give its surrounding thick annulus $R/2\le\lVert x\rVert_\infty\le3R/2$ all the original checks wholly inside it. Subdivide the four sides of the thin ring into a fixed number of segments of length at most $R/8$. Delete bounded junction pieces, leaving mutually separated strips which fit in buffered squares in the thick annulus. Their union is correctable on this open annular code. Lemma~\ref{lem:size} bounds the compressed ring algebra using just the junction sites, independently of $S$ and $R$. The central markers are linearly independent on this code, since global $S$-vectors satisfy its constraints. This bounds the size of every finite list. Period translations permute the resulting finite set.
+\end{proof}
+
+\subsection{Mobility and a neutral pair}
+Let $\pi_0,\HH_0,\Omega$ be the vacuum representation. Its local vectors split by the finitely many checks meeting their supports into a dense sum of finite-syndrome vectors. For a cone-selected representation take two cones farther apart than $r$. Every check lies in at least one of their complements. On each complement the simultaneous spectral projections for finite violation patterns sum strongly to one by vacuum equivalence. These two families commute. Their intersections resolve the identity into finite syndromes. In particular every simple sector in the statement of the theorem is a finite-defect type.
+
+The vacuum is represented by the empty configuration. For a nonvacuum type $a$ choose a unit vector of definite syndrome and a marker supported in its block. The line can be chosen in one exact syndrome. Dephase its representative in the omitted checks and take the spectral projection at eigenvalue one. Its prescribed compressed projection commutes with those checks, so this gives the same marker on the joint code and a finite projection commuting with every check. Use a coarse translation lattice fixing all types and with a period large enough that neighboring syndrome patterns are disjoint. For a step from one marked position to another, take the omitted union of the two patches. In its full matrix algebra the corresponding two lines, supplemented by the satisfied checks outside their own patch, lie in the same simple block. Lift the matrix unit between them, sandwich by input and output syndrome flags, and keep its singular-value-one part. This gives a finite partial isometry $M$ whose supports $e=M^*M$, $f=MM^*$ are orthogonal by the physical syndrome flags. Its action on every joint marked fiber is certified in a fixed finite open square by Proposition~\ref{pr:def}. The unitary
+\begin{equation}\label{eq:swap}
+                   U=M+M^*+1-e-f
+\end{equation}
+swaps the selected lines and fixes the vacuum. Its source and target flags commute with the checks. Translating the finite certificate lets us move a charge past any other defects outside its buffered neighborhood, irrespective of their multiplicity.
+
+We next produce, in the vacuum representation itself, a second finite set of defects compensating the prescribed line $h$ of type $a$. Fix a forward ray of elementary moves from this line. Choose a remote backwards cone $D$ whose one-range neighborhood misses the forward ray, all its individual hop certificates and the initial marker. Place a translated copy $h_0$ of the same isolated line well inside $D$. It has exactly the vacuum state on $\A(D^c)$. Indeed it can be moved arbitrarily far out along an internal ray using unitaries in $D$; for any fixed exterior test its expectation then equals the vacuum value by \eqref{eq:erasure}.
+
+A physical finite matrix $b$ sends $h_0$ to $h$, using the corner for their two fixed patches. By the full spin tensor product write $b=\sum_l c_l e_l$ with $c_l\in\A(D)$ and $e_l\in\A(D^c)$ strictly local. Let $p$ be the product of the original marker for $h$, its exact syndrome flags, and the prescribed eigenprojections of all checks wholly in $D^c$ that touch any of the $e_l$. These factors commute with all original checks, lie in $\A(D^c)$ and fix $h$. Thus $h=\sum_l c_l p e_l h_0$. Some $p e_l h_0$ is nonzero; equality of the exterior vector states gives $p e_l\Omega\ne0$ as an actual vacuum vector. Its source line and syndrome are exact. Away from that core, all possible remaining violations are among the finitely many checks meeting both $D$ and the support of this $e_l$: further checks commute with $p,e_l$ or have already been imposed by $p$. Resolve these commuting checks and choose a nonzero component with a fixed additional pattern $T$. It retains the source marker.
+
+The marked $a$ can now be moved arbitrarily far along the forward ray with its buffered steps missing $T$. After it clears the entire certificate for $T$, resolve the identity in $L_T$ into local single-line markers. Some marker of a type $b$ survives, giving a two-core marked vector in the total vacuum block. This is the only existence of a compensating particle needed below. The compensating patch and the first choice of its marker can depend on the type and on the fixed ray.
+
+\section{The marked category and physical statistics}\label{s:statistics}
+We use the flagged swaps \eqref{eq:swap} first on configurations of finitely many marked lines. Each swap comes with a finite square on which its action on the selected lines is fixed. Section~\ref{ss:scan} then sends a line to infinity and obtains a representation of the full plane. In a neutral pair the stationary line has the charge conjugate to the one sent away.
+
+\subsection{Configuration spaces and morphisms}
+For each nonvacuum type choose a single-line marker as above. Choose fixed vectors spanning its isolated translates. Adjust the scalar phase of each oriented hop to carry the fixed source vector to the fixed target vector, using the adjoint for the reverse edge. Along each vertical line these vectors can be chosen successively so the vertical gate is periodic. Around each elementary empty plaquette the resulting holonomy is one on the single isolated line. Sandwich the difference with the source marker and the flags of the finite union of possible holes. It vanishes on every block of that finite defect algebra. Proposition~\ref{pr:def} makes it zero on an open square, uniformly over translated plaquettes: the full kernel of the physical invariant algebra of one support stabilizes at one finite stage, independent of numerical coefficients. This provides a uniform clearance for the elementary motion.
+
+A word $X=(a_1,\dots,a_m)$ has reference positions $0,L,\ldots,(m-1)L$ on a horizontal row, with $L$ larger than the individual certificates. Write $V_X^t$ for its joint marked space in type $t$. The empty configuration represents the vacuum unit. When single cores are separated beyond their section certificates, the tensor product of their individual full matrix algebras acts on the joint space for the union of holes. Decomposing this action gives the tensor of the individual line or syndrome spaces with a multiplicity space, precisely $V_X^t$ after selecting lines. With a finite common omitted set containing two configurations and their flags, the rectangular corner realizes
+\begin{equation}\label{eq:hom}
+           \Hom_{\mathrm{mk}}(X,Y)=\bigoplus_t\Hom_{\CC}(V_X^t,V_Y^t).
+\end{equation}
+Representatives and their adjoints are actual finite operators between the marked spaces. Changing a line for another in the same type, or replacing a cluster by a line in its total-type block, uses such a matrix unit with a finite certificate. This exchange acts isometrically with any spectators beyond that certificate.
+
+There is a canonical transport $P$ between two ordered layouts on a row separated by a fixed clearance. Backtracking cancels. The increasing paths between configurations $b$ and $x$ with $b_i\le x_i$ are the linear extensions of the ordering on the required individual increments: each particle must perform its own increments in order, and the particle to its right must have cleared its next position by the prescribed gap. Swapping two incomparable increments commutes as physical operations. Given finitely many arbitrary paths use their coordinatewise minima for $b$; the gap inequalities are preserved. Comparing transports from $b$ across consecutive edges proves uniqueness along arbitrary row paths. A rigid translation of an entire layout in the plane is flat as well. Around an elementary translation plaquette the motions of separate constituents commute, and each individual plaquette has the normalized holonomy.
+
+For $g:X\to Y$, its transported matrix in the layout centered at $s$ is $g_s=T_Y(s)gT_X(s)^*$, where $T$ denotes this rigid transport. Represent $g_s$ using the physically translated finite section at $s$. For one step $s\to s'$ the difference between first moving then applying $g_{s'}$, and first applying $g_s$ then moving, annihilates every isolated marked block. With the input and output flags the difference is in a single finite invariant algebra. Its kernel stabilizes on an open square by Proposition~\ref{pr:def}. This square works for all matrices on these fixed layouts and all translations. The moving-matrix identity therefore holds with any spectator outside the square, at every step of a path, even when that path winds around a spectator.
+
+To tensor $f:X\to X'$ and $g:Y\to Y'$, move the two ordered groups to locations $s<t$ far beyond their representative and comparison supports. Apply the product $f_sg_t$ and return the output by ordered transport. The moving-matrix identity and cancellation of row transports make this independent of $s,t$. Two admissible choices can be joined by first parking the right group farther away, then moving the left group and bringing the right one back. For composable matrices the intermediate returns cancel and disjoint physical operations commute, proving interchange and preservation of adjoints. For associativity, hold a spacing of two groups fixed while constructing their tensor representative by expansion, product and contraction. On any horizontal translate this concrete representative agrees with the rigidly translated isolated matrix by uniqueness of row transport and the moving-matrix identity at the separated positions. Its comparison with any other representative has a finite certificate depending on that fixed spacing. Place the third group beyond this entire certificate. Both nested tensor products then equal the three separate matrices with one common ordered return, because the three independent positions can be changed by successive separated moves. This proves strict associativity on concatenated words. The empty word gives the unit.
+
+Exchange two ordered packets counterclockwise with their internal configurations translated rigidly. The associated hop product between the expanded layouts followed by ordered return defines $c_{X,Y}$. A homotopy of point paths of positive clearance gives equal operators on every marked total space: dilate its picture, subdivide the parameter square until distinct particles move in disjoint boxes, and round to the coarse lattice. The two orders of movement around a small cell differ by empty plaquette relations and commutations of distinct hops. An initial or final dilation on the reference row is an ordered transport. Any fixed braid comparisons can equivalently use one common large scale. The two hexagons compare the two isotopic exchanges of three packets. Naturality follows by carrying a fixed matrix along the packet path in its disk using the moving-matrix identity, first separating the two disks beyond all four representative supports. The exchanges are unitary since every gate is isometric with the reverse gate as inverse on marked fibers.
+
+In the additive idempotent completion of \eqref{eq:hom} the simples are the singleton labels and the empty unit: split each $V_X^t$ using its rank-one matrices and compare with the singleton of type $t$. A word with vanishing fibers represents the zero object. The partner constructed above gives an isometry $s:\one\to X\otimes Y$ for each nonvacuum simple $X$ and some simple $Y$, with an exchange if necessary. We include a unitary specialization of the braid argument of Etingof and Penneys \cite[Lemma~2.3 and Sec.~2.2]{EP}. It will also fix the meaning of the dual used at the stationary end of a scan.
+
+Put $D_n=\End(X^{\otimes n})$ and write $b_i$ for the positive adjacent braids. The map
+\[
+ E_n(a)=(1_{X^{n-1}}\otimes s^*)(a\otimes1_Y)(1_{X^{n-1}}\otimes s)
+\]
+is unital, preserves adjoints and is bimodular for the inclusion $x\mapsto x\otimes1_X$ of $D_{n-1}$. The scalar $\gamma=E_2(b_1)$ is nonzero. To see this, if it vanished, both $E_n(b_{n-1})$ and $E_n(b_{n-1}^{-1})$ would vanish. Set $w_i=b_i\cdots b_{n-1}$ and $w_n=1$. For $i<j$,
+\[
+ w_i^*w_j=(b_{j-1}\cdots b_{n-2})\,b_{n-1}^{-1}\,
+                             (b_{n-2}^{-1}\cdots b_i^{-1}),
+\]
+with both exterior products over their indicated intervals. For $j=n$ this is the inverse word. For $j<n$, induct on $n$, commute past the $b_k$ with $k\le n-3$, and apply $b_{n-1}^{-1}b_{n-2}^{-1}b_{n-1}=b_{n-2}b_{n-1}^{-1}b_{n-2}^{-1}$. Bimodularity gives $E_n(w_i^*w_j)=\delta_{ij}1$. Applying $E_n(w_j^*\,\cdot\,)$ to a linear relation among the $w_i(D_{n-1}\otimes1_X)$ proves $\dim D_n\ge n\dim D_{n-1}$ and hence $\dim D_n\ge n!$. There are finitely many marked simples. Tensoring by $X$ propagates their multiplicity vectors by one fixed finite nonnegative matrix, so the sum of their multiplicities in $X^n$ is at most exponential in $n$. The sum of their squares is $\dim D_n$, a contradiction.
+
+The hexagon and naturality on $s$ identify $\gamma 1_X=(1_X\otimes s^*c_{X,Y}^{-1})(s\otimes1_X)$. Set $r=\gamma^{-1}s^*c_{X,Y}^{-1}$. The first duality identity holds. For $t=(r\otimes1_Y)(1_Y\otimes s)$, interchange gives $(1_X\otimes t)s=(1_X\otimes r\otimes1_Y)(s\otimes s)=s$. Since $s\ne0$ and $Y$ is simple, $t=1_Y$. Thus all marked simples have duals. We denote their unitary braided fusion category by $\mathscr M$.
+
+\subsection{Escape along a ray}\label{ss:scan}
+Let $V_n=U_{n-1}\cdots U_0$ be successive flagged swaps \eqref{eq:swap} along a ray. A gate beyond the support of $O$ cancels in $V_n^*OV_n$, so this expression stabilizes on every local $O$ and gives a unital endomorphism $\eta$ of $\A$. It is localized in the true physical tube, and $U_j\Omega=\Omega$. The strong limit $J_0=\lim V_n^*$ exists: on $O\Omega$ its value is $\eta(O)\Omega$ eventually. It is an isometry intertwining the vacuum representation into $\pi_0\eta$.
+
+On a local vacuum vector the forward scan has two alternatives. Split first by its finitely many check eigenvalues, then run beyond the region of initial excitations. Immediately before a gate the next cell has no violations, so the reverse input flag $f$ vanishes. The inactive component $1-e$ stays behind permanently. The $e$ component advances its selected line, restoring the old cell with no other changes. After the advancing line clears the finite initial background by the certificate radius, its output line automatically satisfies the next input condition at every step. Only finitely many splittings occur. Stationary components are eventually constant under $V_n$. Escaping components tend weakly to zero because a nonempty remote syndrome distinguishes them from any fixed local test. In particular
+\begin{equation}\label{eq:pesc}
+ p_+=1-J_0J_0^*=\operatorname*{s-lim}_{n}V_n^*w_nV_n
+\end{equation}
+where $w_n$ is the translated single-line marker. On the dense local vectors the remote test is eventually an exact projection onto the escaping components. The stationary component with final local vector $v$ has initial vector $J_0v$, since $V_n^*v$ stabilizes on it. This proves \eqref{eq:pesc}. For a word $X$ use parallel disjoint rays, $V_{X,n}$ their joint gates and $p_X$ the product of their escaping projections. Let $\Pi_X$ denote the restriction of $\pi_0\eta_X$ to $p_X\HH_0$.
+
+Fix a finite residual patch $T$ and an optional exact line marker $w$ there, taking $w=1$ for an unrestricted patch. Denote by $K_n(T,w;X)$ the vacuum space with the remote $X$-lines at distance $n$, the residual flags $T,w$ and all other checks satisfied. In the escaped representation its residual space is
+\begin{equation}\label{eq:return}
+ \left(\bigwedge_{j\notin T}\Pi_X(P_j)\right)\Pi_X(w)\,p_X\HH_0
+       =V_{X,n}^*K_n(T,w;X)\qquad(n\ge n_0(T,w,X)).
+\end{equation}
+Indeed, forward and backward steps are inverse isometries between successive $K_n$ after clearing the fixed residual patch, hence their returned spaces are equal. A vector in this space passes every escaping-marker test; each fixed residual check and $w$ can be evaluated after outgoing conjugations stabilize. Conversely the two-branch splitting on local vectors, applied independently on the finitely many tubes, gives a dense span of joint escaped vectors with exact finite residual pattern. Each individual such vector returns from $K_n$ as soon as its carriers clear its original background. The residual projection keeps precisely the permitted patterns, and applying the stabilized local $\eta_X(w)$ gives the additional marker. The common returned space is finite dimensional by Proposition~\ref{pr:def} and hence closed. This proves the reverse inclusion without a uniform threshold on initial local vectors.
+
+Every vector of a fixed residual pattern has a state pulled from the finite matrix face of that pattern. That face is the state space of $L_T$ via dephasing: pure face states are precisely vector states of the finite corners, and pure states span its compact finite-dimensional state space. Thus the dense residual family makes $\Pi_X$ quasi-contained in an amplification of the finite list $\pi_t$. In each type $t$ a single residual $t$-line counts its multiplicity. In \eqref{eq:return} its dimension is the vacuum multiplicity of $tX$ by the separated marked matrix decomposition, which is $\dim V_X^{\bar t}$ by rigidity. Consequently
+\begin{equation}\label{eq:scanmult}
+                   \Pi_X\simeq\bigoplus_t (\dim V_X^{\bar t})\pi_t.
+\end{equation}
+
+For $f:X\to Y$, represent its rigid translate at the remote endpoints by a matrix $f_n$ of uniformly bounded norm and fixed support size. Put
+\begin{equation}\label{eq:scanfun}
+ \mathscr S(f)=\operatorname*{s^*-lim}_{n}
+              p_Y V_{Y,n}^* f_n V_{X,n}p_X .
+\end{equation}
+On the dense escaping local vectors the successive expressions agree once the translated matrix and its moving-matrix certificate clear the residual background. Their value has the outgoing $Y$ flags everywhere farther along the ray, hence lies in $p_Y$. The same argument for $f^*$ supplies the strong adjoint limit. Representatives, composition and the identity are tested on this same dense set. The remote matrix commutes with every fixed local observable for large $n$, so \eqref{eq:scanfun} is an intertwiner in a physical cone algebra. It detects every matrix block by placing the dual residual line in \eqref{eq:return}. Schur's lemma and \eqref{eq:scanmult} make the dimension of the full Hilbert-space intertwiner space exactly \eqref{eq:hom}, proving fullness.
+
+We now realize the ordinary transportability and the cone extensions of the bare scans directly. One can transport the whole scan between different rays inside a physical angular region. Take a remote cap $C_n$ joining the tips of the two scans $V_n,W_n$. On the escaping component, the cap comparison $W_n^*C_n V_n$ is eventually constant on each local vector after the far contours enclose its finite background. Comparing adjacent contours uses an annulus of empty plaquettes and retracings. For periodic unphased hops correct the scalar phase on the advancing marker by the product of inverse elementary plaquette phases over this annulus; the normalized hops give it directly. On the stationary component the cap fixes the remote vacuum and the backwards sweep only acts near the fixed background. The adjoint obeys the reversed argument. The strong adjoint limit is therefore a physical unitary intertwiner, since its approximants are unitary on both branches. Finite initial portions are removed by inner conjugation, and an angularly separated intermediate ray compares parallel rays. Transportability implies that the scan representation is normal on each physical cone algebra by localizing in a disjoint cone. On an allowed cone containing the tube every finite conjugation preserves its observable algebra, so normality extends this inclusion to its weak closure. Such containing cones are cofinal in the cone algebra with a fixed excluded direction. Their normal maps agree on overlaps. We write $\widehat\eta_X$ for this extension of the word scan $\eta_X$.
+
+To realize an escaping component as a cone-localized endomorphism, its nonzero projection $p$ must be equivalent to the unit inside a slightly wider cone. We construct the isometry there. If all checks are identities, \eqref{eq:tqo1} forces the site algebras to be scalar and the theorem holds with $\F=\VectCat$. Otherwise choose a proper nonzero check of normalized local rank $t<1$. In a subcone disjoint from the tube select disjoint finite groups of $m$ translates of this check, with disjoint supports and $t^m\le1/2$. Write $P_j$ for the product in group $j\ge1$. Its finite spin matrix algebra contains $w_j$ with $w_j^*w_j=P_j$ and $w_jw_j^*\le1-P_j$ by the rank inequality.
+
+Set $Q_k=\bigwedge_{j>k}P_j$ for $k\ge0$. Every local vacuum vector satisfies all but finitely many $P_j$, so $Q_k\uparrow1$ strongly. The projections $D_0=Q_0$, $D_k=Q_k-Q_{k-1}$, $k\ge1$, resolve the identity according to the last violated group. For $j>k$ the partial isometry $w_jD_k$ has initial projection $D_k$ and range in $D_j$, because it changes only group $j$ and puts it in $1-P_j$. The injection $j(n,k)=2^n(2k+1)>k$ for $n\ge1$, $k\ge0$, therefore gives strong sums
+\[
+       V_n=\sum_{k\ge0}w_{j(n,k)}D_k,\qquad V_n^*V_{n'}=\delta_{nn'}1 .
+\]
+They lie in the subcone algebra and commute with $p$.
+
+The wider cone algebra $M$ is a factor: its center commutes also with all complementary spin matrices, and the vacuum representation of the whole plane is irreducible. Hence the join of all $upu^*$, $u$ unitary in $M$, is one, since that join is central. The vacuum Hilbert space is separable, so countably many $u_j$ suffice. The operator $W=\sum_{j\ge1}2^{-j/2}V_jp u_j^*$ lies in $pM$, and $W^*W=\sum_{j\ge1}2^{-j}u_jp u_j^*$ has support one. Its polar part $v$ is an isometry with range in $p$. Put $q=1-p$. The projections $v^kqv^{*k}$ are mutually orthogonal since $qv=0$; their sum $R$ satisfies $vRv^*=R-q$. Thus $1-R+vR$ is an isometry in $M$ with range exactly $p$. It splits the component as a unital endomorphism localized in the wider cone. The construction applies also to each transported copy.
+
+\subsection{The orientation of the physical exchange}
+The tensor product of localized endomorphisms is composition. On arrows it is $S\boxtimes T=S\widehat\eta_X(T)$ for $S:X\to X'$. Projections specify subobjects in this formula. To put two parallel word scans far apart, use the actual position-change intertwiner $U_X(x)=\mathscr S(P_{X\to X_x})$. Its approximants stay in the weak algebra of the strip over the finite displacement corridor. At disjoint positions with all comparison disks disjoint, the word scan, its product projection, and its matrix limits factor as the product of the two separate physical scans. Indeed the finite gates and matrices commute on the disjoint tubes, and the normal extension of each scan fixes the weak algebra of the other tube. Set
+\[
+ J_{X,Y}=\mathscr S(P_{X_xY_y\to XY})
+                  [U_X(x)\boxtimes U_Y(y)],\qquad x<y .
+\]
+One separated one-step displacement changes the bracket by the very transporter that cancels the change in its ordered return. Thus $J$ is independent of the separated locations. On separated matrix representatives it satisfies tensor naturality by \eqref{eq:scanfun}. For three words, choose positions with the third beyond the entire fixed two-word internal footprint. Each bracketing gives the product of the three separated displacements followed by a single ordered transport to $XYZ$. The one-group move comparison allows the two internal spacings to be chosen in either order. This proves the pentagon. Consequently $\mathscr S$ is a strong unitary tensor functor. It carries conjugate solutions to conjugate solutions. By \eqref{eq:scanmult}, its singletons exhaust the finite-defect types as the dual label varies; all have finite statistics. The two-cone spectral argument includes every simple of $\C$.
+
+To compare braidings, take upward rays for $a,b$ on the left and right. Use the downward forbidden direction. Move the right ray clockwise into a disjoint right-tilted cone, beginning with a finite horizontal displacement far to the right of an allowed cone containing both original vertical tubes. The physical cap transporter $W$ and the finite prefix are supported to the right of the left tube. Thus $W^*\widehat\eta_a(W)=1$ on the disjoint ordered pair, which is the usual normalization of the counterclockwise physical braiding (cf.\ \cite[Sec.~2.2.3, Eq.~(1)]{BKII}). The comparison with reversed \emph{reference} order still interchanges their positions. Write $A_{i,n},B_{i,n}$ for the upward gates for $a,b$ beginning at horizontal $i=L,R$, and $d_{a,n},d_{b,m}$ for the transverse caps going from $L$ to $R$ and back, with their marker flags. The true single-particle position changes are strong adjoint limits of $A_{R,n}^*d_{a,n}A_{L,n}$ and $B_{L,m}^*d_{b,m}B_{R,m}$. On stationary vectors the far marker kills these approximants. Choose $m=n+h$ with $h$ beyond both cap buffers. The extended $b$ scan on the first approximant is already its conjugation by $B_{R,m}$ since no later gate meets its support. Writing $B_{i,m}=B_{i,m:n}B_{i,n}$, strip off the joint input and output vertical transports in the product for the reversed tensorator. The remaining motion on the marked space is
+\[
+             B_{L,m:n}^*\ d_{b,m}\ d_{a,n}\ B_{R,m:n}.
+\]
+In time order it raises $b$, moves $a$ right below it, moves $b$ left and lowers $b$. The relative vector $b-a$ turns counterclockwise through half a turn. The cap rectangle has fixed dimensions and is a translate of the marked half-braid beyond every stationary background. Its kernel comparison is certified on one fixed open square. Normality on bounded strong adjoint limits identifies this operation with $\mathscr S(c_{a,b})$. Naturality and the hexagons give the result for every word. We have established a unitary braided equivalence $\mathscr M\simeq\C$. In what follows we work in $\mathscr M$ and use its names for the simples. All algebra objects will be carried to $\C$ by this equivalence.
+
+\section{Replacing one half-plane by a chain}\label{s:wall}
+We next construct a one-dimensional auxiliary system on a horizontal cut. It must retain the crossing projections and the operator action of the entire opposite half-plane. This requirement dictates which representations of the boundary algebra can be used.
+
+\subsection{Local boundary algebras and a cut through a slit}
+Retain the checks wholly inside a half-plane. Let $B$ be the quotient of the norm closure of their strictly local commutants by their common kernel on all frustration-free vectors, in the direct sum of all such GNS representations. Invariants preserve the joint satisfied subspace. The map $\Theta$ obtained by dephasing physical observables then taking this quotient is unital completely positive. States on $B$ identify with the frustration-free face via $\Theta$. All local dephasings leave their expectations unchanged, and the converse follows from $\Theta(P_j)=1$. In particular $B$ is approximately finite dimensional (AF).
+
+For a horizontal interval $I$, take the image $B_n(I)$ of true invariant matrices supported on its columns up to height $n$ and commuting even with checks extending out of those columns. Above a fixed height $b$ all half-plane frustration-free states agree with the vacuum on any finite support. A square enclosing it can have its lower edge at its lowest height, with the erasure buffer still in the half-plane. Thus the deep part of each test column is correctable on the entire common satisfied space, by polarization. Lemma~\ref{lem:size} bounds $\dim B_n(I)$ by the square of the physical Hilbert dimension on $I\times[0,b-1]$. Physical representatives of each finite image exist by a finite matrix section, also when the joint global representation has infinite multiplicities. The increasing $B_n(I)$ stabilize at some finite height depending on $I$; denote the image by $B(I)$. Disjoint intervals commute, and the norm closure of their directed union is $B$. On a finite union of physical column pieces separated by more than $r$, a true invariant is a sum of products of separate invariants: expand in linearly independent coefficients successively on the separated sets. Each retained check meets at most one of them.
+
+The cutting argument only needs one simple matrix block of a long finite boundary interval at a time. We first construct a local operation that cuts the associated matrices without disturbing their two distant ends.
+
+\begin{lemma}[Erasing the middle of a slit]\label{lem:slit}
+Let a finite commuting code have projector $Q=Q_{AB}Q_{BC}$ on disjoint sets $A,B,C$, with $A\cup B$ correctable. There is a completely positive contraction $\mathcal R=R_{AB}\otimes\id_C$ with range in $1_A\otimes B(h_{BC})$ such that $\mathcal R(x)Q=xQ$ whenever $x$ reduces $Q$.
+\end{lemma}
+\begin{proof}
+If $Q=0$, take $\mathcal R=0$. For $Q\ne0$, expand the first projection in matrix units on $A$ and the second in matrix units on $C$. Their two coefficient algebras on $B$ commute term by term. The first algebra and its commutant split $h_B=\bigoplus_\alpha L_\alpha\otimes R_\alpha$. On each summand $Q=q_{A L_\alpha}\otimes q_{R_\alpha C}$. Its central block projections are supported in $B$ and commute with $Q$, so correctability leaves just one active block. Its code is $K\otimes K'$ with $K\subset h_A\otimes L$. Every matrix on $K$ extends to a matrix on $A\cup B$. Its compression must be scalar, so $K=\CC v$ for a unit vector $v$. On the active block apply
+\[
+       \mathcal R(x)=1_A\otimes1_L\otimes
+                              \langle v|x_{\alpha\alpha}|v\rangle_{A L}
+\]
+and set the other blocks to zero. This is a local completely positive contraction. For $x$ reducing $Q$, the vector $x(v\otimes\xi)$ is $v\otimes\xi'$ for $\xi\in K'$, proving the formula. Applying it to $x^*$ shows that $\mathcal R(x)$ also reduces $Q$.
+\end{proof}
+
+Given $J=[p,q]$, delete one interior column $s$ and let $N=B([p,s-1])\vee B([s+1,q])$ inside $B(J)$. Assume both remaining intervals are longer than a fixed threshold. We claim that there is a completely positive contraction $T:B(J)\to N$ such that
+\begin{equation}\label{eq:finite-index}
+                         T-c\,\id\quad\text{is completely positive}
+\end{equation}
+for a common $c>0$ independent of all the lengths. The threshold leaves room for a slit collar and one extra interaction range to each outer end.
+
+Take a finite physical invariant section of the stabilized image $B(J)$ at height $n$. At the deleted column use a fixed-width vertical rectangle $A$ from a fixed height $h_0$ to $H>n+10r$, with an interaction collar $B_0$ of thickness $r$. Choose $h_0$ so the rectangle and its whole collar fit inside a buffered correctable square above the physical wall. Its vertical extent can be kept fixed while enlarging it horizontally beyond $J$ in a sufficiently large open test half-box $U$. The actual erasure acts only on $A\cup B_0$, strictly inside the horizontal extent of $J$ with one range to spare. Group all open checks touching $A$ into $Q_{A B_0}$ and all other checks into $Q_{B_0 C}$. Lemma~\ref{lem:slit} erases $A$ and preserves the section on $Q_U$.
+
+Inside the erased rectangle choose a narrower slit of width greater than $5r+4$, with $s$ more than one interaction range from either side (Fig.~\ref{fig:slit}). Its foot below $h_0$ and cap from $H$ to $H+r$ have uniformly bounded joint Hilbert dimension $d$. Weyl-average there to remove them. The result acts as the identity along the entire narrow slit up to the maximal height of its support. Apply the retained-check dephasing. The original physical section commuted with every retained check, including checks crossing the two outside endpoints of $J$. A check disjoint from the slab and cap operations continues to commute by locality of the maps. The remaining dephasings can enlarge support only by one range at the internal slit. Both outside endpoints stay inside $J$, and the gap remains wider than a check. The coefficient expansion on separated pieces gives a sum of products of separate physical invariants in the required join. On all upper frustration-free vectors the identity term in the cap average has exactly the original action. This gives a completely positive contraction into $N$ dominating $d^{-2}\id$ completely.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=.94cm,y=.65cm,>=Stealth,font=\small]
+\fill[black!3] (-5.9,0) rectangle (5.9,4.43);
+\draw[black!60,densely dashed] (-4.82,.48) rectangle (4.82,4.08);
+\node[anchor=west,font=\scriptsize,fill=black!3,inner sep=2pt] at (-4.55,4.08) {buffered square test};
+\filldraw[fill=blue!8,draw=blue!55!black,dashed] (-.76,.90) rectangle (.76,3.52);
+\filldraw[fill=blue!26,draw=blue!60!black] (-.52,1.10) rectangle (.52,3.32);
+\filldraw[fill=orange!43,draw=orange!65!black] (-.26,0) rectangle (.26,1.10);
+\filldraw[fill=orange!43,draw=orange!65!black] (-.26,3.32) rectangle (.26,3.74);
+\draw[black!55,densely dotted] (-.26,1.10)--(-.26,3.32);
+\draw[black!55,densely dotted] (.26,1.10)--(.26,3.32);
+\node[anchor=west,font=\scriptsize] at (1.69,3.44) {cap};
+\draw[black!60] (.26,3.54)--(1.55,3.48);
+\node[anchor=west,font=\scriptsize] at (1.69,2.60) {interaction collar $B_0$};
+\draw[black!60] (.74,2.59)--(1.55,2.59);
+\node[anchor=west,font=\scriptsize] at (1.69,1.82) {erased rectangle $A$};
+\draw[black!60] (.43,1.87)--(1.55,1.87);
+\node[anchor=west,font=\scriptsize] at (1.69,.94) {foot};
+\draw[black!60] (.26,.75)--(1.55,.96);
+\draw[thick] (-5.9,0)--(5.9,0);
+\node[anchor=east,font=\scriptsize] at (-3.74,.28) {physical wall};
+\draw[|-|] (-3.48,-.50)--(-.25,-.50);
+\draw[|-|] (.25,-.50)--(3.48,-.50);
+\node[below,font=\scriptsize] at (-1.93,-.54) {$[p,s-1]$};
+\node[below,font=\scriptsize] at (1.93,-.54) {$[s+1,q]$};
+\node[below,font=\scriptsize] at (0,-.05) {$s$};
+\end{tikzpicture}
+\caption{A single missing column in $J=[p,q]$, shown schematically. Correctability is tested on a buffered square that may extend horizontally beyond $J$. The erasing map acts only on $A\cup B_0$. Averaging the bounded foot and cap opens a gap through the entire support while preserving the two outer endpoints. For $I=[a,b]$, apply the same cut to the shorter prefix $[p,b]$ with $s=a$.}\label{fig:slit}
+\end{figure}
+
+\subsection{A path of finite matrix inclusions}
+Select a simple summand $\pi$ of $B(J)$ with central projection $z$. For $x\in zB(J)\simeq B(\HH_\pi)$ put $T_\pi(x)=\pi T(x)$, viewing $x$ as zero on the other summands. This is a completely positive contraction into $\pi N$ and $T_\pi-c\,\id$ is completely positive by \eqref{eq:finite-index}. For each interior cut put
+\[
+             M_s=\pi B([p,s]),\qquad R_s=\pi B([s+1,q]).
+\]
+We use one elementary count. If $k$ orthogonal unit vectors $\xi_j$ in $\HH_\pi$ induce the same state $\sigma$ on $\pi N$, let $p_j$ be their rank-one projections. Then
+\[
+    1\ge\sum_j\sigma(T_\pi(p_j))
+       =\sum_j\langle \xi_j,T_\pi(p_j)\xi_j\rangle\ge ck .
+\]
+If the join of the two arms has $k$ central blocks, choose one unit vector in each. Their $k$ Fourier superpositions are orthogonal and agree on the join, since its operators are block diagonal. Thus $k\le1/c$. Within a block represented on $K\otimes\CC^m$ as $B(K)\otimes1$, take the same $K$ vector with $m$ orthogonal multiplicity vectors; the same argument gives $m\le1/c$. The commutant of the arms $M_{s-1}\vee R_s$ thus has dimension at most $c^{-3}$. It contains both the center of $M_s$ and the one-step relative commutant $M_s\cap M_{s-1}'$, by locality and the prefix inclusions. This bounds the number of vertices and the one-step matrix multiplicities.
+
+Write the defining space of block $j$ of $M_s$ as $\bigoplus_i K_{s-1,i}\otimes E^s_{ij}$ over the source blocks of $M_{s-1}$. The preceding bounds control vertex counts and edge multiplicities at all cuts sufficiently far from the two ends of $J$. Choosing coordinates once for each inclusion gives the path algebra
+\begin{equation}\label{eq:path}
+ D_J([a,b])=M_b\cap M_{a-1}'=\bigoplus_{i,j}\End(P^{[a,b]}_{ij}),\qquad
+ P^{[a,b]}_{ij}=\bigoplus_{i_{a-1}=i,\ i_b=j}\bigotimes_{s=a}^b E^s_{i_{s-1}i_s}.
+\end{equation}
+The labels $i,j$ specify the first and last prefix blocks. A matrix on $P^{[a,b]}_{ij}$ changes the path between them while preserving both endpoint labels. Zero path spaces are omitted. Both interval inclusions concatenate identities on added edges. Locality puts $\pi B(I)$ in $D_J(I)$.
+
+The same construction in Fig.~\ref{fig:slit} controls a long interval $I=[a,b]$ by treating $b$ as the right endpoint of the raw algebra. Apply \eqref{eq:finite-index} inside the shorter raw prefix $K=[p,b]$, deleting column $a$. Its two arms lie in $B([p,a-1])\vee B(I)$. Write $\nu=\pi|_{B(K)}:B(K)\to M_b$. Its finite-dimensional kernel has a central complement, giving a $*$-section $s_0:M_b\to B(K)$. Thus $\nu T_Ks_0$ is a completely positive contraction from $M_b$ into $V\vee\pi B(I)$, for $V=M_{a-1}$, and dominates $c\,\id$ completely.
+
+On $D_J(I)=M_b\cap V'$ average the output over independent finite Weyl unitaries in the matrix blocks of $V$ and diagonal block signs. This takes the normalized partial trace on each matrix block and kills off-diagonal entries. Since the input commutes with $V$, the lower bound persists at every matrix level and the output lies in
+\[
+             (V\vee\pi B(I))\cap V'=Z(V)\vee\pi B(I).
+\]
+Indeed each $V$-block acts on its first leg and the interval matrices act on the second. Each simple block of $\pi B(I)$ consequently occurs in at most $k=\dim Z(V)$ copies on the right, a uniformly bounded number. Average its surviving copies equally. Every original positive matrix coordinate occurs in its own output with weight at least $1/k$. This gives a completely positive contraction $D_J(I)\to\pi B(I)$ dominating $(c/k)\,\id$ completely. If $I$ is too short for this cut, \eqref{eq:path} has uniformly bounded total dimension. Its trace to the scalars with weights proportional to squared block sizes dominates the identity completely by the reciprocal of that dimension, by a Weyl average within each block. This scalar range also lies in $\pi B(I)$. All intervals considered have the required boundary margin inside $J$.
+
+\subsection{Keeping all crossing terms in one path algebra}
+Let $B^+,B^-$ be the upper and lower algebras obtained from the cut. Before adding any crossing checks, the full frustration-free algebra is $B^+\otimes B^-$. Indeed the invariant algebra on two finite disjoint tensor factors is spanned by products of their separate invariant coefficients. Products of separate frustration-free states separate their minimal tensor product, and every jointly satisfied state kills the two factor kernels. The crossing projectors are in the tensor of the finite interval algebras containing their horizontal supports. Their common frustration-free state is the original plane state by Lemma~\ref{lem:erase}.
+
+Exhaust the line by $J_n$, containing the first $n$ crossing projectors and eventually any fixed interval with arbitrarily large margins on both sides. Their finite product $Q_n$ is nonzero by the plane vacuum. Choose in $B^+(J_n)$ a single matrix summand $\pi_n$ seeing a nonzero component of $Q_n$ after tensoring with the identity on $B^-$. Use its prefix matrices \eqref{eq:path}. Relabel vertices and choose bases on one-step edges. At each fixed interior site the numbers of choices of discrete vertex and dimension data are bounded. A diagonal subsequence makes every finite graph template eventually constant. On each fixed interval the maps $\pi_n:B^+(I)\to D_{J_n}(I)$ and the interval contractions have norm-compact matrix coordinates. A further diagonal limit gives a coherent local homomorphism
+\begin{equation}\label{eq:phi}
+           \phi:B^+\longrightarrow D,\qquad
+           T_I:D(I)\longrightarrow\phi B^+(I),\qquad T_I\ge_{\rm cp}c_1\id .
+\end{equation}
+Here $D$ is the limiting two-sided path net. The homomorphism $\phi$ represents upper invariant operators. Each $T_I$ is a completely positive contraction in the opposite direction, used to bound the number of distinguishable states. To see that its values belong to the indicated range, the set of killed simple blocks of each fixed $B^+(I)$ is eventually constant on a subsequence, and on the surviving blocks the embeddings are isometric. A bounded sequence of images thus lifts to a bounded sequence in a fixed finite-dimensional space, giving a preimage for any limit. Every vertex has an incoming and outgoing edge by unitality and faithfulness of the tower inclusions; this survives in the local limit. Each finite $Q_k$ has norm one for $n\ge k$ and retains it in \eqref{eq:phi}. Compactness gives a state satisfying all crossing projections.
+
+On auxiliary site $s$ put the physical Hilbert space $W_s=\bigoplus_{i,j}E^s_{ij}$. Impose on adjacent sites a diagonal check equating their common vertex. An element of $D(I)$ is a matrix on internally matching paths preserving the two outside vertices. Lift it by zero on mismatched paths. This lift commutes with every matching check, and on a larger valid path its restriction gives the canonically included matrix. The matching ground algebra is precisely $D$: dephasing an arbitrary local physical operator by the adjacent matching checks splits its action into these path blocks, allowing one neighboring site at each end; conversely every path and every superposition with fixed endpoints extends in both directions because no vertex is a dead end. Thus no nonzero path block is killed universally.
+
+Retain every true lower spin. In a crossing term, decompose the upper coefficients in the true upper invariants (they commute separately with every upper check by independence of lower matrix units). Apply their quotient and $\phi$ on the upper side, preserving their lower matrices, before the lower quotient. The resulting projections commute with one another and the lower checks as polynomial identities. Lift the upper intervals physically, choosing the horizontal interval to contain both original footprints. On overlapping intervals every internally mismatched bond of their union kills at least one lift, and the other preserves the flag. On the valid subspace the two actions are their commuting abstract matrices. Disjoint intervals act on disjoint physical sites. We obtain a true finite-range commuting interaction on lower spins plus a chain of uniformly bounded auxiliary sites; only the original bulk interaction is assumed periodic.
+
+For the rest of the proof the two algebras on the matched system are
+\begin{equation}\label{eq:source}
+        C_0=\phi(B^+)\otimes\A_-,\qquad C_1=D\otimes\A_- ,
+\end{equation}
+where $\A_-$ contains all lower matrices. All remaining lower and crossing checks belong to $C_0$. Every old upper-invariant observable acts by a $*$-homomorphism into $C_0$. For an arbitrary original plane observable use the unital completely positive map
+\begin{equation}\label{eq:theta}
+     \Theta=(\phi\circ\Theta_+)\otimes\id_{\A_-}:\A\longrightarrow C_0,
+                  \qquad \widehat x=\Theta(x).
+\end{equation}
+The domain of $\Theta$ includes operators that can violate an upper check. Its first step $\Theta_+$ dephases in the upper checks and then passes to their ground quotient. All lower spins and all old upper invariants lie in the multiplicative domain of \eqref{eq:theta}. In particular it is multiplicative on every retained lower or crossing check. If a matched wall state is frustration free, its pullback is the unique original plane state. Hence every such state has the same restriction to $C_0$ and the same physical lower marginal.
+
+The same orthogonal-state count applies on the infinite wall using the finite interval contractions \eqref{eq:phi}. Suppose $k$ unit vector states of $C_1$ agree on $C_0$. Take them in irreducible representations, orthogonal within each representation and with the different representations inequivalent. Then $k\le c_1^{-1}$. To prove this, put one copy of each inequivalent representation in a direct sum. Its weak closure is the product of the full factors. There is a bounded self-adjoint operator there with different eigenvalues on the $k$ vectors. By bounded strong approximation and norm density choose a single finite local self-adjoint matrix $x$ approximating it strongly on these vectors. Disjoint nonnegative continuous spectral windows, equal to one at their respective eigenvalues, give effects $e_i$ in the same finite test algebra, with $\sum_i e_i\le1$ and $\psi_i(e_i)>1-\varepsilon$. Functional calculus is strongly continuous on bounded self-adjoint sets for each fixed continuous function. On this interval, tensored with the full finite lower footprint, use $T=T_I\otimes\id$. Writing $\sigma$ for the common restriction gives
+\begin{equation}\label{eq:statebound}
+             1\ge\sum_i\sigma(T(e_i))=
+             \sum_i\psi_i(T(e_i))\ge c_1 k(1-\varepsilon).
+\end{equation}
+Let $\varepsilon$ decrease to zero. The estimate uses only this one finite interval.
+
+In a pure physical representation containing a matched vector, compress to the subspace satisfying every auxiliary matching check. If nonzero this is an irreducible representation $m$ of $C_1$: dephasing the touching matching checks of each local matrix gives exactly its compression on this subspace as a path matrix with lower coefficients. Weak density of the physical matrices in the full operator algebra gives weak density in the entire compressed corner. Conversely pure matched states of the joint algebra pull back by matching dephasing to pure physical states, using the affine correspondence with the matching face. Equivalent compressed representations give the same physical types, since equal matched states on $C_1$ pull back to equal physical states.
+
+Take all inequivalent $m$ with nonzero frustration-free space. Every unit vector in these spaces has the same source restriction, so \eqref{eq:statebound} bounds the sum of their dimensions. As in Proposition~\ref{pr:def}, compression of true local invariants to the sum of these spaces is weakly dense in their full matrix corners by pinching and irreducibility. It is therefore finite dimensional, attained by invariants in one bounded region. Denote this universal ground algebra by $F_x$ for the chosen chart $x$. Its state space is the physical frustration-free face, and the bound on its dimension is uniform in $x$.
+
+\section{The algebra of preparations at the cut}\label{s:prepare}
+The boundary need not be translation invariant. We first obtain a state whose finite preparation spaces recur at large separations, then identify those spaces using only finite sets of original checks.
+
+\subsection{A recurrent ground line}
+Take the compact horizontal translation hull of the chart under a common bulk period, including its finite graph data, local homomorphisms and contractions. Pad the auxiliary spins to a fixed size with a local satisfied projection onto the active summand. Finite coefficients vary continuously on the compact coordinate spaces. The closed conditions of coherent maps, complete domination, commutation and norm one for each finite gluing product persist in the hull, so every chart $x$ in it has the preceding finite $F_x$. The chart-state pairs $(x,\nu)$ with $\nu$ frustration free form a nonempty compact metrizable system for the invertible shift. Denote physical dephasing by the checks of $x$ by $\mathscr P_x$. On a fixed local observable it is finite, depends continuously on $x$ and intertwines physical translation.
+
+Start with any pure frustration-free state of one chart $x$. It restricts to a pure state on $F_x$, hence to a character on its center. For two fixed finite tests translate both far from the bounded region representing all of $F_x$, and dephase on the current model. The two resulting invariant compressions commute with that whole region and so are central in $F_x$. Their expectations multiply in our fixed pure state. In any forward orbit limit $(y,\nu)$ the resulting identity is consequently
+\[
+        \nu\big(\mathscr P_y(u)\mathscr P_y(v)\big)=\nu(u)\nu(v)
+          \quad\text{for all local }u,v .
+\]
+Current dephasing already fixes every local invariant. Their images exhaust $F_y$, making $\nu$ a character of that algebra and hence a pure state of the ground face. The forward limit set is nonempty, compact and invariant in both directions. Choose a minimal nonempty closed invariant subset of it. Both the positive and negative limit sets of each of its points are again nonempty closed invariant subsets, so both equal the minimal set. We fix one such recurrent pure pair with matched representation $(m,\Omega)$. Its unpinned joint ground space equals $\CC\Omega$: the character acts by scalars there whereas compressed local observables are weakly dense in the whole ground corner. Thus the check insertion of Lemma~\ref{lem:erase} gives exact product expectations on separated finite wall supports.
+
+\subsection{Finite charge multiplicities in the wall}
+Let $S$ be a finite set of \emph{lower or crossing} checks, so every upper internal check remains imposed. Let $E_m(S)$ be the matched wall subspace satisfying all other old lower and crossing checks. There is a unital action of $L_S$ on $E_m(S)$. Indeed a physical representative commuting with every retained check is upper invariant, so \eqref{eq:theta} is multiplicative on it. If the representative acts as zero in $L_S$, Proposition~\ref{pr:def} gives an open certificate $xQ_{U,S}=0$. The old open projector is also upper invariant. Its upper checks map to one, and its other checks to their actual wall images. Hence $\widehat x$ kills $E_m(S)$. This proves that the representation is well defined and independent of the section.
+
+For $S\subset T$, the product $p$ of the checks in $T\setminus S$ satisfies $E_m(S)=\widehat p E_m(T)$, and $L_S\simeq pL_Tp$: in each old type the corresponding equality of satisfied subspaces identifies the matrix corners in \eqref{eq:def}. The represented identifications agree because the old representatives and $p$ have compatible physical actions on the smaller space. Choose a finite lower set $S_0$ containing one standard marked line of each old type, including the vacuum, using the finite list and mobility. Decompose $E_m(S_0)$ as a module for its finite matrix algebra. Denote by $b_t$ the multiplicity of its $t$-block. Every normalized wall vector in its specified rank-one $t$-marker induces the same state on $C_0$: its pullback by \eqref{eq:theta} satisfies all old checks off $S_0$ and that rank-one marker. Such an original state is unique because its arbitrary local matrix elements are determined by their dephased compressions to that one line in $L_{S_0}$. The image of old upper invariants and lower spins generates $C_0$. Equation~\eqref{eq:statebound} applied to orthogonal vectors in this marker proves $b_t\le c_1^{-1}$. The vacuum multiplicity equals one by the ground-line construction.
+
+For every other finite $S$, compare with $S\cup S_0$. For each type, the rank-one reference line in its $S_0$ corner sees exactly the multiplicity of the corresponding union block; the matrix corner for $S$ has that same multiplicity whenever the old $S$-space is nonzero. Thus, as represented finite matrix modules,
+\begin{equation}\label{eq:mult}
+              E_m(S)\cong\bigoplus_t\CC^{b_t}\otimes Q_{\pi_t,S}\HH_t.
+\end{equation}
+For finitely many configurations and local comparison operators, take the union of all their omitted checks. Equation~\eqref{eq:mult} then gives one multiplicity basis for the entire calculation.
+
+\subsection{Local fields and the product}
+For a word $X$ at a fixed row of sufficiently deep lower sites, let $H(X;s)$ consist of the vectors with its chosen layout about horizontal center $s$, with every other original check and all matching checks satisfied. Moving a fixed diagram deeper into the lower plane and back uses an ordinary finite transport; the depth and certificate clearance can be chosen separately for each finite calculation. The common finite block in \eqref{eq:mult} gives
+\begin{equation}\label{eq:fib}
+              H(X;s)=\bigoplus_t\CC^{b_t}\otimes V_X^t .
+\end{equation}
+In particular $H(t;s)$ has dimension $b_t$ for a singleton. The current checks involving the chart do not affect the ordered horizontal lower transport, which identifies the whole spaces.
+
+Each vector of $H(X;0)$ can be prepared by a strictly local field. Project the dense local vectors $O\Omega$ onto the layout. This projection on such a vector is the product of its finite marker and flags and the satisfied projectors of the checks meeting the initial support or marker. Other checks fix it by commutation. Thus the projected dense linear subspace is local and equals the finite-dimensional fiber. Choose finitely many fields forming a basis. At distant returning locations use the same translated seeds and project using the \emph{current} checks. Their Gram matrices approach the original invertible one and the target dimension remains \eqref{eq:fib}, so they again form bases. Their supports remain translates of a fixed bounded region. This works at once for any fixed finite set of words and diagrams, on both sides of zero. Dephasing against auxiliary matching checks leaves their vacuum-to-marked action unchanged and gives actual finite fields in $C_1$.
+
+We identify the ordered fibers with a functor $H$ on $\mathscr M$ using the matrices \eqref{eq:hom}. For $u\in H(X)$ and $v\in H(Y)$, move their individual vectors to sufficiently separated returning sites $s<t$, choose local fields $l,r$ creating them there, apply $lr$ to $\Omega$, and transport the joint ordered layout back. This defines
+\begin{equation}\label{eq:mu}
+       \mu_{X,Y}:H(X)\otimes H(Y)\longrightarrow H(XY).
+\end{equation}
+The product of the individual Gram matrices is its actual Gram matrix by vacuum factorization. If two fields agree on $\Omega$, their difference kills a disjoint spectator acting on $\Omega$. Moving one group along a true lower path missing the entire spectator field, and replacing its field at the new location, consequently preserves the returned product. Parking first one group far away connects any two separated ordered choices. This proves well-definedness and isometry. Physical representatives of two morphisms may be placed outside one another's certificates with the fields, which proves naturality. For three groups evaluate the first two with fixed mutual spacing, park the third beyond the entire first-pair operation, and replace the returned pair by the field representing its compound fiber vector. Both bracketings of \eqref{eq:mu} are then the same three-field preparation followed by ordered transport, by the independence of the three separated locations under individual moves. The vacuum identity supplies the unit.
+
+For the braid, carry the left group past the right one at a depth below the \emph{entire} bounded support of the right field, ending at a further returning site. All moves then commute with that field. With no right charge this lower path agrees with ordinary isolated transport by empty plaquette flatness. In the joint configuration it is a half exchange, positive with the convention of the two-cap computation above. Hence
+\begin{equation}\label{eq:braidprod}
+              H(c_{X,Y})\mu_{X,Y}=\mu_{Y,X}\,\mathrm{flip}.
+\end{equation}
+The same argument works for a fixed rigid packet; alternatively use the hexagons and naturality on its constituent words. No recurrence is needed at intermediate positions of a physical path.
+
+\begin{proposition}[The algebra of boundary preparations]\label{pr:etale}
+There is a connected commutative separable algebra $A$ in $\mathscr M$ with $H(X)\simeq\Hom(A,X)$. If $m_A$ is its multiplication and $\Delta=m_A^*$, then $\mu(u,v)=(u\otimes v)\Delta$.
+\end{proposition}
+\begin{proof}
+Represent the finite additive $*$-functor $H$ by $A=\bigoplus_t b_t\,t$, with Hilbert-space duals on multiplicities so evaluation is a natural unitary identification. Yoneda in two variables gives $\Delta=\mu_{A,A}(\id_A,\id_A)$ in this identification. The unit and associativity of \eqref{eq:mu} give a counital coassociative coproduct, and \eqref{eq:braidprod} gives $c_{A,A}\Delta=\Delta$. Taking adjoints gives the asserted multiplication. Its unit space is one dimensional by the pure recurrent choice.
+
+We now construct, in the algebra isomorphism class of $A$, a multiplication whose adjoint splits it as a bimodule map. The convolution and its normalization equation appear in the discussion following \cite[Lemma~3.7]{BLKR}. Here the inner product on preparations controls both convolution powers and the support of their limit. Write $m=m_A$ and $D=\End(A)$. Give $D$ its ordinary finite-dimensional $C^*$-algebra order and define
+\[
+  \ell(x)=\langle\id_A,x\rangle_{H(A)},\qquad
+  x\star y=m(x\otimes y)m^* .
+\]
+The functional $\ell$ is positive and faithful since $\ell(x^*x)=\|x\|_{H(A)}^2$ by adjointability of postcomposition. The convolution $\star$ is associative and takes positive pairs to positive elements. Moreover
+\[
+ \ell(x\star y)=\langle m^*,(x\otimes y)m^*\rangle_{H(AA)}
+ =\langle\mu(\id_A,\id_A),\mu(x,y)\rangle=\ell(x)\ell(y).
+\]
+Put $\rho=\id_A/\ell(\id_A)$. Its positive convolution powers belong to the compact set of positive elements with $\ell$-value one. A cluster point $h$ of their Ces\`aro means therefore has $\ell(h)=1$. Shifting the means one place gives $\rho\star h=h$. This holds also with every convolution power of $\rho$, hence averaging those powers against $h$ gives $h\star h=h$.
+
+Let $j:I\hookrightarrow A$ be the support isometry of $h$, $k=j^*hj$ and $v=jk^{1/2}$. Since $\rho$ is strictly positive, $h=m(\rho\otimes h)m^*$ implies that $m(1_A\otimes j)$ has range in $I$. Thus $I$ is a left ideal. Its multiplication in the coordinates $v$ is
+\[
+   n=k^{-1/2}j^*m(v\otimes v),\qquad vn=m(v\otimes v),\qquad nn^*=1_I ,
+\]
+where the last equality uses $h\star h=h$. Associativity follows by composing with $v$. For each nonzero projection $q\in\End(I)$ we have $n(1\otimes q)\ne0$. In fact the adjoint of $m(v\otimes vq)$ is $\mu(v^*,(vq)^*)$ and both input vectors are nonzero.
+
+Write $P=n^*n$. Closing the first tensor leg with its duality cup gives the positive spherical partial trace
+$R=\Tr_I^L P$. The operator $R$ is invertible because a kernel projection $q$ gives zero full trace for $(1\otimes q)P(1\otimes q)$ and hence $n(1\otimes q)=0$. Consider the unital completely positive map on $\End(I\otimes I)$
+\[
+     \delta(T)=(n\otimes1)(1\otimes T)(n^*\otimes1).
+\]
+Associativity gives $\delta^2=\delta$. Reassociate the two multiplications in $\delta^2$ to multiply the first two tensor factors first. The resulting contraction is on legs disjoint from $T$ and uses $nn^*=1$. The map is faithful. Indeed, if $\delta(Y^*Y)=0$ then $Z=(1\otimes Y)(n^*\otimes1)=0$. The partial trace of $ZZ^*$ on the first factor gives $Y(R\otimes1)Y^*=0$.
+
+Put $K=(1\otimes n)(n^*\otimes1)$. Then $K^*K=\delta(P)$ and $PK=K^*P=P$ by associativity and $nn^*=1$. It follows that
+\begin{equation}\label{eq:frob}
+   (K-P)^*(K-P)=\delta(P)-P,\qquad
+   n^*n=(1\otimes n)(n^*\otimes1)=(n\otimes1)(1\otimes n^*).
+\end{equation}
+Applying the faithful idempotent $\delta$ to the first identity gives $K=P$, and its adjoint completes the second identity. This is the Frobenius contraction of \cite[Lemma~3.7]{BLKR}. Here faithfulness follows from $R>0$ before $I$ has a unit. Partially trace $K=P$ on its first factor. The untraced multiplication gives
+\[
+      R=n(w\otimes1_I),\qquad w=\Tr_I^L(n^*):\one\longrightarrow I .
+\]
+Consequently $w\ne0$, and $jw$ is a nonzero multiple of the unit $\eta$ since $\Hom(\one,A)=\CC\eta$. The left ideal $I$ contains $\eta$, so $m(1\otimes\eta)=1_A$ gives $I=A$.
+
+The invertible gauge $h^{-1/2}$ now carries $A$ to a special dagger Frobenius algebra $Q$ with multiplication $n$ and unit $h^{-1/2}\eta$. By \eqref{eq:frob}, $n^*$ is a bimodule section of $n$. Transporting this section to $A$ proves separability. Braided commutativity is preserved by naturality. We retain the original $m_A$ and its adjoint for the physical preparation spaces.
+\end{proof}
+
+\section{Two transport paths and local modules}\label{s:screen}
+An interval of the auxiliary chain remembers its two endpoint vertices. This makes its relative commutant in the joint representation computable, even when neither half of the state has an irreducible marginal.
+
+\begin{lemma}[The joint exterior]\label{lem:exterior}
+Let $I_L,I_R$ be two finite auxiliary intervals separated by a nonempty gap $G$, and $F_L,F_R$ disjoint finite sets of lower spins. Let $E$ be generated by the two outside auxiliary arms, $D(G)$, and the lower spins off $F_L\cup F_R$. In every irreducible representation $m$ of $D\otimes\A_-$,
+\begin{equation}\label{eq:ext}
+ m(E)'= m(D(I_L)\otimes\A_-(F_L))\vee m(D(I_R)\otimes\A_-(F_R)).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For one interval the two exterior arms contain the projections recording its endpoint vertices. Fix both vertices, giving a corner $q$. On any larger interval its path space at fixed outer vertices is the tensor of its left wing, the fixed middle path space and the right wing. The exterior wings separately measure the outermost vertices and give both full wing matrix algebras. Thus $qDq$ is generated in the corner by the interval and the two arms, by the norm union of the finite decompositions. Split off the full finite lower matrix on $F=F_L\cup F_R$ from the lower exterior algebra. The corner of the joint system is irreducible, and the finite middle factor $B(P^I_{ij})\otimes\A_-(F)$ commutes with its exterior partner. Together they generate $B(m(q)\HH_m)$ weakly. Putting the finite factor on the first tensor leg forces the partner to be the whole remaining leg. Summing over the surviving endpoint projections proves the one-interval equality.
+
+Apply this to the convex hull of $I_L\cup I_R$. The gap measures both internal vertex labels and supplies the full matrix on each gap path space. Its commutant in the one-interval answer is block diagonal in the internal labels and acts arbitrarily on the remaining two path factors. Each tuple of all four vertices is selected by the product of the two local endpoint-pair center projections. Their independent path matrices supply every surviving tensor block; absent tuples act as zero. The lower set $F$ splits into its two full local factors. This proves \eqref{eq:ext}.
+\end{proof}
+
+Write $M_{Y,T}=c_{T,Y}c_{Y,T}$ for the monodromy. We shall test maps $f:XY\to A$ satisfying
+\begin{equation}\label{eq:central}
+ m_A(f\otimes1_A)(1_X\otimes M_{Y,A})=m_A(f\otimes1_A).
+\end{equation}
+Taking adjoints, using unitarity, and contracting the last factor with $\xi\in H(t)=\Hom(A,t)$ gives
+\begin{equation}\label{eq:projected}
+       (1_X\otimes M_{Y,t})\mu_{XY,t}(f^*,\xi)=\mu_{XY,t}(f^*,\xi).
+\end{equation}
+The inverse monodromy fixes this vector as well. This condition tests the selected product vectors even when the monodromy acts nontrivially on other fusion channels.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=.9cm,y=.78cm,>=Stealth,font=\small]
+\fill[black!4] (-5.25,0) rectangle (5.25,-2.20);
+\draw[black!60] (-5.3,0)--(5.3,0);
+\node[anchor=west,font=\scriptsize] at (-5.25,1.5) {original upper spins};
+\node[anchor=west,font=\scriptsize] at (-5.25,-1.94) {retained lower spins};
+\draw[rounded corners=5pt,densely dashed,black!65,fill=white] (-1.12,-.83) rectangle (1.12,.86);
+\node[font=\small] at (0,.42) {$J$};
+\fill (0,-.36) circle (2pt);\node[below,font=\scriptsize] at (0,-.34) {spectator $t$};
+\draw[very thick,blue!55!black,rounded corners=6pt,-{Stealth[length=2.2mm]}] (-3.35,-.48)--(-3.35,1.1)--(3.6,1.1)--(3.6,-.43);
+\draw[very thick,orange!65!black,rounded corners=6pt,-{Stealth[length=2.2mm]}] (-3.35,-.48)--(-3.35,-1.38)--(3.6,-1.38)--(3.6,-.53);
+\fill (-4.13,-.48) circle (2.1pt);\node[above left,font=\scriptsize] at (-4.06,-.48) {$X$};
+\fill (-3.35,-.48) circle (2.1pt);\node[above right,font=\scriptsize] at (-3.35,-.49) {$Y$};
+\fill (3.6,-.48) circle (2.1pt);\node[right,font=\scriptsize] at (3.66,-.48) {$Y$};
+\node[above,font=\scriptsize] at (2.15,1.1) {$U_+$};
+\node[anchor=west,font=\scriptsize] at (-5.00,-2.47) {boundary path chain};
+\node[below,font=\scriptsize] at (2.15,-1.38) {$U_-$};
+\draw[|-|,thick] (-5.0,-2.77)--(-.70,-2.77);
+\draw[|-|,thick] (-.70,-2.77)--(.70,-2.77);
+\draw[|-|,thick] (.70,-2.77)--(5.0,-2.77);
+\node[below] at (-2.86,-2.80) {$I_L$};\node[below] at (0,-2.80) {$G$};\node[below] at (2.86,-2.80) {$I_R$};
+\end{tikzpicture}
+\caption{Two motions of the same constituent $Y$ from the prepared pair on the left to the single core on the right. Their relative loop encloses the spectator and excludes the stationary $X$. The interval marks below the picture belong to the boundary path chain. The entire gap $G$ is tested, and its comparison disk $J$ is fixed before the endpoints or routes are chosen.}\label{fig:two}
+\end{figure}
+
+\begin{proposition}[Separation of the two legs]\label{pr:screen}
+For every $X,Y$ in $\mathscr M$ and every $f:XY\to A$ satisfying \eqref{eq:central},
+\begin{equation}\label{eq:separated}
+                       f^*\in\im\mu_{X,Y}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+If $X=\one$ or $Y=\one$, the factorization follows immediately from the unit of $A$ and $f$ itself. First take $X,Y$ nonvacuum simple. Choose a recurrent base location supporting frames of all the singleton fibers, and fix the \emph{whole} finite gap $G$ around it, wider than the eventual matching and check buffers. A $d\in D(G)$ creates failures only among a finite set $T$ of original crossing checks: the actual lower checks commute with $d$, and the upper-only checks hold on the source. In each true plane type $t$ let $e_{t,j}$ be an orthonormal basis of the space satisfying all old checks off $T$. Let $h_t$ span the true marked $t$-line in the lower plane at the base. In $L_{T\cup S_t}$ the full matrix section gives local comparison operators $C_{t,j}$ carrying $h_t$ to $e_{t,j}$. Here $S_t$ is the set of checks omitted at the base marker and the appropriate extra satisfied checks have been included as flags. As in \eqref{eq:theta}, $\widehat C=\Theta(C)$ keeps the lower matrices and acts on the upper coefficients. Use the common finite block for $T$ and the lower marker checks. Both vectors satisfy all upper checks. The comparison operators in this retained-check algebra are upper invariant. Their actions are the original matrices tensored with the identity on the common multiplicity factor in \eqref{eq:mult}. Expanding $d\Omega$ in this single block gives
+\begin{equation}\label{eq:spectator}
+        d\Omega=\sum_{t,j}\widehat C_{t,j}\,v_{t,j}\Omega,
+              \qquad v_{t,j}\Omega=\xi_{t,j}(d)\in H(t).
+\end{equation}
+The coefficients of the local fields $v_{t,j}$ in the fixed local frame may depend on $d$. Fix a disk $J$ large enough for every one of these fields, the original comparison operators, their finite certificates and physical upper-dephasing neighborhoods. This disk is chosen for all of $D(G)$ at once.
+
+Take far returning positions $L$ and $R$ on opposite sides and the complete frames for the left compound word $XY$ and singleton endpoints. Represent $f^*$ by a true left field $u_L\Omega$ with the two markers initially close to $L$. All templates, including placements of the right member of this little pair, are fixed before choosing the remote sites. For each summand in \eqref{eq:spectator}, the vector $u_Lv_{t,j}\Omega$ is precisely the physically separated product in \eqref{eq:projected}, by the construction of \eqref{eq:mu} and its independence of placement. The base site can serve as a field location using its complete frames; alternatively move that singleton temporarily to a further return and back along a route missing the left field.
+
+Move just $Y$ to $R$ by two genuine old transports (Fig.~\ref{fig:two}). The upper route $U_+$ crosses into the old upper half near $L$, remains above $J$ and descends near $R$. Its lower footprints lie in two disjoint finite feet $F_L,F_R$ which also include the lower supports of the left field and endpoint certificates. The lower route $U_-$ runs through the true lower plane below all of $J$. Choose clearance for the gates and their pinching buffers. The stationary $X$ lies outside the relative loop. With a single marked middle charge $t$, the two evaluated transport paths differ by $1_X\otimes M_{Y,t}^{\pm1}$ on every total block, by the finite marked braid action of Section~\ref{s:statistics}. To transfer the whole upper path, put $\beta=u_L v_{t,j}\Omega$ and pull its positive functional back to the original plane, $\sigma_\beta(x)=\langle\beta,\Theta(x)\beta\rangle$. All satisfied wall checks and marked lower lines required of $\beta$ become true plane conditions in the GNS of this functional: the lower markers, the full lower matrices and upper-invariant checks are in the multiplicative domain of \eqref{eq:theta}; every upper-only check maps to one. The pulled-back functional is thus supported on the corresponding marked corners of the finite original defect algebra. One may take a lower physical representative $M$ of the relative braid by keeping the marker row deep enough for the elementary hop buffers and running the two sides of a loop around the single middle marker within the lower plane. Its long horizontal legs can keep a fixed depth, and $X$ stays to the left. Only finitely many fixed carrier shapes occur. On the incoming marked subspace this word gives precisely the relative monodromy, and $M$ fixes $\beta$ by \eqref{eq:projected}, also with the inverse orientation. Since $M$ lies in the multiplicative domain, its fixed-vector identity pulls back as well. On each old physical marked corner one has $U_+=U_- M$, as just shown. The positive functional is a sum of vector functionals on these finite corners, so
+\[
+ \big\|(\widehat U_+-U_-)\beta\big\|^2
+ \le \sigma_\beta\big((U_+-U_-)^*(U_+-U_-)\big)=0
+\]
+by the Schwarz inequality for \eqref{eq:theta}. The map is applied once to the completed $U_+$; intermediate gates may leave the upper satisfied space.
+Without the spectator, the relative loop is empty and the same identity holds on $u_L\Omega$.
+
+Set $\Phi_+=\widehat U_+u_L$, $\Phi_-=U_-u_L$. The upper route and the comparison operators have disjoint supports in the original plane even after upper dephasing. They therefore commute before the upper homomorphism is applied. Thus $\widehat U_+$ commutes with $\widehat C_{t,j}$ even when their auxiliary horizontal intervals overlap. The lower route commutes with the comparison operators by lower clearance, and the initial left field commutes with them by horizontal separation. Finally $U_-,u_L$ commute with $D(G)$. Substitution into \eqref{eq:spectator} yields
+\begin{equation}\label{eq:joint}
+             \Phi_+d\Omega=\Phi_-d\Omega
+                   =d\Phi_-\Omega=d\Phi_+\Omega \qquad (d\in D(G)).
+\end{equation}
+
+Choose adjacent-to-gap intervals $I_L,I_R$ containing the corresponding exterior footprints, extending their outer boundaries past every auxiliary operation. The operator $\Phi_+$ belongs to the full span interval tensored with the two lower feet. All other exterior generators in Lemma~\ref{lem:exterior} commute with $\Phi_+$ and with $D(G)$. Hence \eqref{eq:joint} gives $\Phi_+e\Omega=e\Phi_+\Omega$ for every $e\in E$. Let $p$ project onto $\ol{m(E)\Omega}$. This subspace reduces $E$. The same identity on products $e'e$ shows $Z=\Phi_+p\in m(E)'$ and $Z\Omega=\Phi_+\Omega$. By \eqref{eq:ext} the whole vector is therefore $\sum_j l_jr_j\Omega$, with $l_j,r_j$ actual finite matching-preserving endpoint fields.
+
+Filter the individual left and right fields by their respective marked and syndrome flags and by all satisfied crossing and lower checks their supports can disturb outside the cores. Only finitely many checks are involved. The path lift can use one neighboring auxiliary site, and the other filters enlarge the supports by a fixed check range and the fixed endpoint marker certificates. The gap and actual endpoints were chosen with this clearance. Each of the two filters commutes with every field and filter on the other side. All more distant constraints still hold by commutation. The known separated two-core vector passes the combined filters, so we have a vector equality
+\[
+        \Phi_+\Omega=\sum_j\widetilde l_j\widetilde r_j\Omega,
+       \qquad \widetilde l_j\Omega\in H(X;L),\quad
+               \widetilde r_j\Omega\in H(Y;R).
+\]
+Replace each filtered field on the vacuum by its expansion in the bounded returning frame. This leaves each product unchanged, by commuting the opposite field past either left representative and then applying the new left representative on the right. The returned vector is in $\im\mu_{X,Y}$. In the absence of a middle charge it is also $\Phi_-\Omega=U_-u_L\Omega$, which returns to the original $f^*$ by ordinary ordered displacement, since the stationary $X$ lies left of the entire loop. This proves \eqref{eq:separated} for simple $X,Y$. For arbitrary $X,Y$, decompose each into simple summands by orthogonal isometries. Equation~\eqref{eq:central} restricts to each pair of summands by naturality of the monodromy. Apply the simple case on every matrix component and reassemble by the adjoints of the inclusion isometries. After taking the adjoint, the conclusion equivalently says $f=\sum_i m_A(g_i\otimes h_i)$ with $g_i:X\to A$, $h_i:Y\to A$.
+\end{proof}
+
+\subsection{Relative evaluation of a local module}\label{ss:modules}
+We apply Proposition~\ref{pr:screen} to one distinguished family of maps. Write $\mathscr M_A$ for the right modules, with relative tensor product using the left action $r_Nc_{Y,A}^{-1}$. The free-module construction of Section~\ref{ss:free} supplies the fusion structure and duals. A right module is local when
+\begin{equation}\label{eq:local}
+                   r_N M_{Y,A}=r_N,\qquad Y=U(N),
+\end{equation}
+where $r_N:Y\otimes A\to Y$ is the action and $U$ forgets the module structure. This is the local-module condition of \cite[Secs.~3.3--3.5]{DMNO}. The tensor unit is the regular module $A$.
+
+Let $N$ be a simple local module and take its left dual in the category of all right modules. Write $X=U({}^\vee N)$. The underlying relative evaluation is the composite
+\begin{equation}\label{eq:rel-eval}
+ f:X\otimes Y\longrightarrow U({}^\vee N\otimes_A N)
+                   \xrightarrow{\ U(\mathrm{ev}_N)\ } A .
+\end{equation}
+The first map is the quotient onto the relative tensor product and the second is nonzero by the duality identity. Thus $f\ne0$. Since the right action on the quotient is induced by its last factor, $m_A(f\otimes1_A)=f(1_X\otimes r_N)$. Locality \eqref{eq:local} gives precisely \eqref{eq:central}. The separation proposition supplies maps $g_i:X\to A$, $h_i:Y\to A$ with $f=\sum_i m_A(g_i\otimes h_i)$.
+
+To keep the right-module structure in this factorization, let $d:A\to A\otimes A$ be the bimodule section of $m_A$. The map $s_N=(r_N\otimes1_A)(1_Y\otimes d\eta):N\to Y\otimes A$ is right $A$-linear by the bimodule identities, and $r_Ns_N=1_N$ by $m_A d=1_A$. In particular each module splits its free cover. Then $\bar h_i=m_A(h_i\otimes1_A)s_N$ is an $A$-linear map $N\to A$, being the free extension followed on the input by a module section. Associativity of $m_A$ and right-linearity of $f$ give
+\[
+ f=m_A(f\otimes1_A)(1_X\otimes s_N)
+                    =\sum_i m_A(g_i\otimes\bar h_i).
+\]
+The regular module is simple because $\End_A(A)=\Hom(\one,A)=\CC$. A local simple remains simple among all right modules: every direct summand inherits \eqref{eq:local} by naturality. If $N\ncong A$, every $\bar h_i$ is therefore zero, contradicting \eqref{eq:rel-eval}. All local modules are therefore finite sums of the regular module, which is itself local by commutativity.
+
+\subsection{Unitary free modules and their half-braidings}\label{ss:free}
+Use the special dagger Frobenius algebra $Q$ constructed in Proposition~\ref{pr:etale}, and write $\nu:\one\to Q$ and $n:Q\otimes Q\to Q$ for its unit and multiplication. The algebra isomorphism $A\simeq Q$ transports relative tensor products and local modules. Choose the half-braiding $c_{V,Q}^{-1}:Q\otimes V\to V\otimes Q$, which implements the negative relative tensor convention of \cite[Sec.~3.3]{DMNO}.
+
+Here are the Hilbert-space structures needed for the free right-module construction \cite[Sec.~4]{JSW}. Write $F(V)=V\otimes Q$. A module map $T:F(V)\to F(W)$ has the form $(1_W\otimes n)(g\otimes1_Q)$, with $g=T(1_V\otimes\nu)$. Its ambient adjoint $(g^*\otimes1_Q)(1_W\otimes n^*)$ is right linear by \eqref{eq:frob}. In these coordinates the balanced quotient from $F(V)\otimes F(W)$ to $F(VW)$ is the coisometry
+\[
+ q_{V,W}=(1_{VW}\otimes n)(1_V\otimes c_{W,Q}^{-1}\otimes1_Q).
+\]
+It is balanced by associativity, commutativity and the hexagon. The unit on the first free $Q$ factor gives the inverse to the induced map on the balanced quotient. Tensoring free arrows $T,S$ therefore gives $q'(T\otimes S)q^*$, with $q'$ the target quotient, so it preserves adjoints. Concatenating free objects identifies the associativity and unit maps with identities. Every module splits a free one, and the range of any finite-dimensional free-module idempotent is also the range of an orthogonal module projection by functional calculus in its endomorphism $C^*$-algebra. The projection completion has a finite generator $\bigoplus_{i\in\Irr(\mathscr M)}F(i)$ and a simple tensor unit $Q$. The strong free functor carries duals to duals, and the dual of a direct summand is the corresponding summand of the dual object. This realizes all right modules as a unitary fusion category $\F$.
+
+The central free functor sends $f$ to $f\otimes1_Q$. Its half-braiding with $F(Y)$ is $F(c_{X,Y})$ and is unitary. For a general free arrow encoded by $g:Y\to Y'Q$, its naturality is the identity
+\[
+ (1_{Y'}\otimes c_{X,Q}^{-1})(g\otimes1_X)c_{X,Y}
+              =(c_{X,Y'}\otimes1_Q)(1_X\otimes g),
+\]
+which follows by the hexagon and naturality in the ambient category. Restricting to orthogonal module projections preserves these unitaries. The two hexagons on free objects follow from the ambient braiding and pass to every summand. Thus the central free functor $F'$ is strong, braided and unitary in the indicated free coordinates.
+
+\subsection{The center of the module category}\label{ss:ordinary}
+We need the adjunction for an ordinary Drinfeld center in two settings. For the marked modular category $\mathscr M$ it gives the factorization of $Z(\mathscr M)$. For the unitary fusion category $\F$ it computes the dimension of $A$. The underlying induction sum appears in Etingof, Nikshych and Ostrik \cite[Proposition~5.4]{ENO}. M\"uger proves the two-sided adjunction and the modular factorization \cite[Proposition~8.1 and Theorem~7.10]{Mug}. We use the right adjoint. In this subsection $U$ forgets a half-braiding, written $t_X:TX\to XT$. We omit associators, and all tensor categories are over $\CC$.
+
+\begin{lemma}[Central induction and modular factorization]\label{lem:center-adj}
+Let $\mathcal V$ be a unitary fusion category and $U:Z(\mathcal V)\to\mathcal V$ the forgetful functor. Its right adjoint $T$ has underlying object
+\begin{equation}\label{eq:induce}
+                 U T(B)=\bigoplus_{i\in\Irr(\mathcal V)} i B i^\vee ,
+\end{equation}
+where $\one\to i i^\vee$ and $i^\vee i\to\one$ are the duality maps. If $\mathcal V$ has a nondegenerate unitary braiding, its positive and negative central lifts $X^+,Y^-$ define a braided equivalence $\Xi:\mathcal V\boxtimes\mathcal V^{\rm rev}\to Z(\mathcal V)$, $(X,Y)\mapsto X^+Y^-$.
+\end{lemma}
+\begin{proof}
+For the first assertion write $T_B$ for the right side of \eqref{eq:induce}. A natural family $KX\to X B$ is determined by arbitrary components $Ki\to iB$ on the simples. Rigidity therefore identifies these families with $\Hom(K,T_B)$. Let $a_X:T_B X\to X B$ be the universal family. By moving $Y$ across a Hom space using its dual, $\Hom(K,Y T_B)$ similarly represents the families $KX\to YX B$. Thus there is a unique $t_Y:T_B Y\to Y T_B$ such that
+\[
+               (1_Y\otimes a_X)(t_Y\otimes1_X)=a_{YX}.
+\]
+The representing identity gives naturality in $Y$, $t_{\one}=1$, and the hexagon by applying it twice. The half-braiding is invertible. An inverse on $Y T_B$ inserts a right coevaluation $\one\to Y^rY$ on the right, applies $1_Y\otimes t_{Y^r}\otimes1_Y$ and then evaluates $Y Y^r\to\one$ on the left. The two composites reduce by the hexagon, naturality on the evaluation and coevaluation, and the duality identities.
+
+For any ordinary central $(V,\beta)$ and $f:V\to B$, the family $(1_X\otimes f)\beta_X$ determines $g:V\to T_B$. Testing against $1_Y\otimes a_X$ and using the hexagon for $\beta$ gives $t_Y(g\otimes1_Y)=(1_Y\otimes g)\beta_Y$. Conversely a central $g$ gives $f=a_{\one}g$ and then the same family, proving the adjunction. This gives the usual central induction formula \eqref{eq:induce} directly.
+
+Now assume $\mathcal V$ has unitary nondegenerate braiding. The two lifts have half-braidings $c_{X,V}$ and $c_{V,Y}^{-1}$ and centralize one another, giving the stated braided tensor functor. For simple $X,Y$ a map $\one\to X^+Y^-$ identifies with a map $(X^+)^\vee\to Y^-$. A nonzero such map identifies a simple object with both its positive and negative central structures. That object is transparent, hence is $\one$. The unit pair has one such map up to a scalar. Reducing general Hom spaces to arrows from $\one$ by rigidity now proves full faithfulness of $\Xi$.
+
+For each simple $i$, the adjunction at $\one$ supplies a nonzero arrow $i^+(i^\vee)^-\to T(\one)$. In the direct sum of these arrows the projection onto the underlying kernel is central. Indeed, the centrality identity carries the kernel tensored by any $X$ onto $X$ tensored by the kernel since the target half-braiding is invertible. The source half-braiding is unitary and hence carries the orthogonal complement onto the orthogonal complement. Full faithfulness puts this kernel projection in the diagonal scalar algebra on the distinct source summands. None is killed, so the sum is injective. Both underlying objects are $\bigoplus_i i i^\vee$; hence this sum is an isomorphism.
+
+For any central $(V,\beta)$, rigidity and the adjunction at $\one$ give
+\[
+        \Hom_{Z(\mathcal V)}(V,X^+T(\one))\simeq\Hom_{\mathcal V}(UV,X).
+\]
+The arrow corresponding to $\id_{UV}$ has underlying left inverse $1_{UV}\otimes a_{\one}$. It embeds $V$ in an object isomorphic to a unitary object in the image of $\Xi$. In those coordinates, the orthogonal projection onto its image is central by the same invariance argument. Full faithfulness and projection completion of the source of $\Xi$ show that $V$ is also in its essential image.
+\end{proof}
+
+Write $F'(V)$ for $F(V)$ equipped with its unitary half-braiding constructed above. We identify every object of the ordinary center of $\F$ by lifting it to a module over $Q^-$ in $Z(\mathscr M)$. The construction is the free-module lifting argument of Schauenburg \cite[Corollary~4.5]{Sch}, as described in \cite[Theorem~3.20]{DMNO}. Here the necessary maps can all be checked on one free input.
+
+For a right $Q$-module $(N,r)$ write $l=r c_{N,Q}^{-1}$. There are identifications
+\[
+ L_{X,N}:F(X)\otimes_Q N\longrightarrow XN,\qquad
+ R_{N,X}:N\otimes_Q F(X)\longrightarrow NX .
+\]
+On unbalanced products their maps are $1_X\otimes l$ and $(r\otimes1_X)(1_N\otimes c_{X,Q})$. The action laws give balancing for the first. In the second the inverse crossing of the balancing relation cancels $c_{X,Q}$ by the hexagon and naturality at multiplication, leaving the right action law. Their inverses insert $\nu$ in the free $Q$ factor and pass to the quotient.
+
+Given $(N,\beta)\in Z(\F)$, put $t_X=L_{X,N}\beta_{F(X)}R_{N,X}^{-1}$. Naturality on $F(f)$ and the hexagon on two free inputs give a half-braiding $t$ of $N$ in $\mathscr M$. The two successive inverse identifications insert the two free units. The right actions in these coordinates, and naturality of $\beta$ on the free-module arrow $n:F(Q)\to F(\one)$, respectively give
+\begin{align}
+ t_X(r\otimes1_X)
+    &=(1_X\otimes r)(t_X\otimes1_Q)(1_N\otimes c_{X,Q}^{-1}),\label{eq:lift-linear}\\
+                       r&=l\,t_Q=r\,c_{N,Q}^{-1}t_Q .\label{eq:lift-local}
+\end{align}
+Indeed $1_N\otimes_Q n$ and $n\otimes_Q1_N$ become $r$ and $l$ by unit insertion. Equation~\eqref{eq:lift-linear} makes $r$ a central arrow $(N,t)Q^-\to(N,t)$, and \eqref{eq:lift-local} makes this right $Q^-$-module local in $Z(\mathscr M)$. The lift is fully faithful on arrows. A $Q$-linear map commuting with $t_X$ commutes with $\beta$ on each $F(X)$ by the two identifications, and then on every module by restriction to direct summands. The converse follows from the definition of $t_X$.
+
+For $N=F'(V)$ the two identifications are $q_{X,V}$ and $(1_V\otimes c_{X,Q})q_{V,X}$. Thus $t_X=(c_{V,X}\otimes1_Q)(1_V\otimes c_{X,Q}^{-1})$. In particular the lifted module is $V^+Q^-$ with its regular action on the last leg. To recognize an arbitrary lift, apply Lemma~\ref{lem:center-adj} with $\mathcal V=\mathscr M$. Its algebra $Q^-$ corresponds to $\one\boxtimes Q$ in $\mathscr M\boxtimes\mathscr M^{\rm rev}$. Decompose any lifted module by the simple labels of its first factor. Its second-factor objects are right $Q$-modules, each local for the reverse braiding. Reverse monodromy is inverse monodromy, so $rM^{-1}=r$ is equivalent to $rM=r$. By Section~\ref{ss:modules} these are sums of the regular $Q$. Every lifted module is therefore isomorphic to $V^+Q^-$ for some $V$. Full faithfulness of the lift gives $(N,\beta)\simeq F'(V)$. Between $V^+Q^-$ and $W^+Q^-$ the module Hom space is $\Hom(V,W)\otimes\End_Q(Q)=\Hom(V,W)$, with the isomorphism induced by $F'$. This proves that $F':\mathscr M\to Z(\F)$ is an equivalence to the ordinary center.
+
+Its tensor maps and its half-braidings are unitary. For objects with unitary half-braidings the polar part of a central isomorphism is again central, by functional calculus applied to the naturality identity and its adjoint. Hence these objects give the unitary realization of the ordinary center.
+
+Finally put $d_a=\FPdim(a)$ in the category containing $a$ and $D=\sum_{i\in\Irr(\F)}d_i^2$. A tensor functor of fusion categories preserves $d$, by uniqueness of the normalized positive dimension character. For $U:Z(\F)\to\F$ we have $U F'=F$. The free adjunction makes $F'(Q)\simeq T(\one_\F)$, since both represent $N\mapsto\Hom_\F(UN,\one_\F)$ under the equivalence $F'$. Formula~\eqref{eq:induce} gives $d_A=d_Q=D$. For simple $a\in\mathscr M$ write $Z_a=F'(a)$ and $m_{ai}=\dim\Hom_\F(UZ_a,i)$. By the same adjunction $m_{ai}=\dim\Hom_{Z(\F)}(Z_a,T(i))$. Expanding dimensions first in $\F$ and then in $Z(\F)$ yields
+\[
+ \FPdim(\mathscr M)=\sum_a d_a^2
+ =\sum_{a,i}d_a m_{ai}d_i
+ =\sum_i d_i\,\FPdim_\F(UT(i))=D^2=\FPdim(A)^2 .
+\]
+Together with the unitary braided identification $\mathscr M\simeq\C$, this proves Theorem~\ref{th:main}.
+
+\clearpage
+\begin{thebibliography}{99}\small
+\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}
+\bibitem{BHM} S. Bravyi, M. B. Hastings and S. Michalakis, Topological quantum order: stability under local perturbations, \emph{J. Math. Phys.} \textbf{51} (2010), 093512. \arxiv{1001.0344}.
+\bibitem{BKI} A. Bols and B. Kj\ae r, Sector theory of Levin--Wen models I: classification of anyon sectors. \arxiv{2511.21521}.
+\bibitem{BKII} A. Bols and B. Kj\ae r, Sector theory of Levin--Wen models II: fusion and braiding. \arxiv{2603.01936}.
+\bibitem{DMNO} A. Davydov, M. M\"uger, D. Nikshych and V. Ostrik, The Witt group of non-degenerate braided fusion categories, \emph{J. Reine Angew. Math.} \textbf{677} (2013), 135--177. \arxiv{1009.2117}.
+\bibitem{ENO} P. Etingof, D. Nikshych and V. Ostrik, On fusion categories, \emph{Ann. of Math.} \textbf{162} (2005), 581--642. \arxiv{math/0203060}.
+\bibitem{EP} P. Etingof and D. Penneys, Rigidity of non-negligible objects of moderate growth in braided categories, \emph{Forum Math. Pi} \textbf{14} (2026), e7. \arxiv{2412.17681}.
+\bibitem{BLKR} M. Bischoff, Y. Kawahigashi, R. Longo and K.-H. Rehren, \emph{Tensor Categories and Endomorphisms of von Neumann Algebras with Applications to Quantum Field Theory}, SpringerBriefs in Mathematical Physics \textbf{3}, Springer (2015). \arxiv{1407.4793}.
+\bibitem{HJJY} L. Hataishi, D. Jaklitsch, C. Jones and M. Yamashita, On the structure of DHR bimodules of abstract spin chains. \arxiv{2504.06094}.
+\bibitem{JSW} C. Jones, K. Schatz and D. J. Williamson, Quantum cellular automata and categorical dualities of spin chains, \emph{Commun. Math. Phys.} \textbf{407} (2026), 66. \arxiv{2410.08884}.
+\bibitem{KS} A. Kapustin and L. Spodyneiko, Thermal Hall conductance and a relative topological invariant of gapped two-dimensional systems, \emph{Phys. Rev. B} \textbf{101} (2020), 045137. \arxiv{1905.06488}.
+\bibitem{KR} I. H. Kim and D. Ranard, Classifying 2D topological phases: mapping ground states to string-nets. \arxiv{2405.17379}.
+\bibitem{LW} M. A. Levin and X.-G. Wen, String-net condensation: a physical mechanism for topological phases, \emph{Phys. Rev. B} \textbf{71} (2005), 045110. \arxiv{cond-mat/0404617}.
+\bibitem{Mug} M. M\"uger, From subfactors to categories and topology II. The quantum double of tensor categories and subfactors, \emph{J. Pure Appl. Algebra} \textbf{180} (2003), 159--219. \arxiv{math/0111205}.
+\bibitem{OgB} Y. Ogata, Boundary states of a bulk gapped ground state in 2-d quantum spin systems, \emph{Commun. Math. Phys.} \textbf{405} (2024), 213. \arxiv{2308.08087}.
+\bibitem{Sch} P. Schauenburg, The monoidal center construction and bimodules, \emph{J. Pure Appl. Algebra} \textbf{158} (2001), 325--346.
+\end{thebibliography}
+\end{document}
