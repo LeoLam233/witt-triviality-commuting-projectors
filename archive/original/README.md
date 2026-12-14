@@ -4,4 +4,4 @@ Dehao Lin, *Lagrangian algebras in the sector theory of two-dimensional commutin
 
 [PDF](witt_elementary.pdf) · [LaTeX source](witt_elementary.tex)
 
-This is the earlier proof of the same theorem. The current main manuscript is located in [`../../paper/`](../../paper/).
+[Current proof of Theorem 1.1](../../paper/boundary_preparation_center.pdf) · [LaTeX source](../../paper/boundary_preparation_center.tex)

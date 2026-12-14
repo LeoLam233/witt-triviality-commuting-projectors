@@ -2,30 +2,30 @@
 
 **Dehao Lin**
 
-This preprint asks when the bulk sector category of a two-dimensional commuting-projector spin Hamiltonian is a Drinfeld center. The proof constructs a boundary preparation algebra from local operators that prepare marked bulk charges at a cut.
+[Preprint (28 pages)](paper/boundary_preparation_center.pdf) · [LaTeX source](paper/boundary_preparation_center.tex) · [Release v1.0.0](https://github.com/LeoLam233/witt-triviality-commuting-projectors/releases/tag/v1.0.0)
 
-[Preprint PDF](paper/boundary_preparation_center.pdf) · [LaTeX source](paper/boundary_preparation_center.tex) · [Source and attribution note](SOURCE_NOTE.md) · [v1.0.0 release](https://github.com/LeoLam233/witt-triviality-commuting-projectors/releases/tag/v1.0.0)
+When is the bulk sector category of a two-dimensional commuting-projector spin system a Drinfeld center? The proof constructs an algebra from the local operators that prepare marked bulk charges at a cut. Transporting a charge on opposite sides of a spectator identifies the regular central object of the boundary category.
 
 ## Main theorem
 
-Theorem 1.1 concerns periodic finite-range commuting-projector spin Hamiltonians on the square lattice. It assumes nonzero, uniformly bounded ground-space ranks on all sufficiently large compatible square tori and the stated square TQO-1 and buffered TQO-2 conditions. The vacuum is a pure frustration-free infinite-plane local limit of torus ground states. The theorem assumes that its full category of transportable cone-localized sectors of finite statistical dimension is a unitary modular tensor category.
+[Theorem 1.1](paper/boundary_preparation_center.tex#L65-L77) concerns a periodic finite-range commuting-projector spin Hamiltonian on the square lattice. It assumes nonzero, uniformly bounded ground-space dimensions on all sufficiently large compatible square tori, together with the square TQO-1 and buffered TQO-2 conditions.
 
-Under these hypotheses, the sector category contains a connected commutative separable Lagrangian algebra and is unitarily braided equivalent to the ordinary Drinfeld center of a unitary fusion category. Its Witt class is therefore trivial.
+Let the vacuum be a pure frustration-free infinite-plane local limit of torus ground states. Suppose its full category $\mathcal C$ of transportable cone-localized sectors of finite statistical dimension is a unitary modular tensor category. Then $\mathcal C$ contains a connected commutative separable algebra $A$ with
 
-## Earlier version
+$$
+\operatorname{FPdim}(A)^2=\operatorname{FPdim}(\mathcal C).
+$$
 
-The [27-page original manuscript](archive/original/README.md), *Lagrangian algebras in the sector theory of two-dimensional commuting projectors*, is archived here. The main manuscript gives a reconstructed proof of the same Theorem 1.1.
+Thus $A$ is Lagrangian. The category $\mathcal C$ is unitarily braided equivalent to the ordinary Drinfeld center of a unitary fusion category and has trivial Witt class.
 
-## Attribution
+## Related manuscripts and sources
 
-The [source note](SOURCE_NOTE.md) gives the precise attribution to Neshveyev and Yamashita (2016) for the abstract regular half-braiding calculation in Section 7.3 and describes the microscopic input particular to this proof. The bibliography entry [Ann] refers to the unpublished companion manuscript *Local annular transport and the center of cone sectors*.
-
-## Citation and build
-
-Lin, D. (2026). *Boundary preparation and the center of a commuting-projector sector theory* (Version 1.0.0) [Preprint]. [GitHub release](https://github.com/LeoLam233/witt-triviality-commuting-projectors/releases/tag/v1.0.0).
-
-Citation metadata are available in [CITATION.cff](CITATION.cff). See [BUILD.md](BUILD.md) for compilation and [SHA256SUMS](SHA256SUMS) for file integrity.
+- The [note on §7.3](SOURCE_NOTE.md) relates the regular half-braiding calculation to Neshveyev and Yamashita’s work and identifies the input from the lattice model.
+- The [earlier manuscript](archive/original/README.md), *Lagrangian algebras in the sector theory of two-dimensional commuting projectors*, gives another proof of Theorem 1.1.
+- Reference [1] in the preprint is the unpublished companion manuscript *Local annular transport and the center of cone sectors*.
 
 ## License
 
-Copyright © 2026 Dehao Lin. The manuscripts and original repository documentation are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [LICENSE](LICENSE). Third-party material remains subject to its respective rights and licenses.
+Copyright © 2026 Dehao Lin. The manuscripts and original documentation are licensed under [CC BY 4.0](LICENSE). Third-party materials retain their respective licenses.
+
+[Citation metadata](CITATION.cff) · [File checksums](SHA256SUMS)
