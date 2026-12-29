@@ -1,21 +1,29 @@
 cff-version: 1.2.0
-message: "Preprint, version 1.0.0."
-title: "Boundary preparation and the center of a commuting-projector sector theory"
+message: "The two preprints are listed separately below."
+title: "Witt triviality and the classification of commuting-projector phases"
 authors:
   - family-names: Lin
     given-names: Dehao
-version: "1.0.0"
-date-released: "2026-12-01"
+    affiliation: "School of Physics, Sun Yat-sen University"
+    orcid: "https://orcid.org/0009-0001-4551-8490"
 license: CC-BY-4.0
-repository-code: "https://github.com/LeoLam233/witt-triviality-commuting-projectors"
-url: "https://github.com/LeoLam233/witt-triviality-commuting-projectors/releases/tag/v1.0.0"
-preferred-citation:
-  type: generic
-  title: "Boundary preparation and the center of a commuting-projector sector theory"
-  authors:
-    - family-names: Lin
-      given-names: Dehao
-  year: 2026
-  version: "1.0.0"
-  notes: "Preprint"
-  url: "https://github.com/LeoLam233/witt-triviality-commuting-projectors/releases/tag/v1.0.0"
+url: "https://github.com/LeoLam233/witt-triviality-commuting-projectors"
+references:
+  - type: generic
+    title: "Witt triviality of two-dimensional commuting-projector models"
+    authors:
+      - family-names: Lin
+        given-names: Dehao
+        orcid: "https://orcid.org/0009-0001-4551-8490"
+    year: 2026
+    notes: "Preprint, 52 pages"
+    url: "https://github.com/LeoLam233/witt-triviality-commuting-projectors/blob/main/paper/witt.pdf"
+  - type: generic
+    title: "Microscopic classification of two-dimensional commuting-projector phases"
+    authors:
+      - family-names: Lin
+        given-names: Dehao
+        orcid: "https://orcid.org/0009-0001-4551-8490"
+    year: 2026
+    notes: "Preprint, 106 pages"
+    url: "https://github.com/LeoLam233/witt-triviality-commuting-projectors/blob/main/paper/classification.pdf"

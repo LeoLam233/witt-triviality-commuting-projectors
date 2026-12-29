@@ -1,6 +1,6 @@
 # The regular half-braiding in the boundary-preparation proof
 
-[Section 7.3](paper/boundary_preparation_center.tex#L630-L691) of the [preprint](paper/boundary_preparation_center.pdf) derives the orthogonality relation (7.7) in finite coordinates. The abstract matrix-coefficient calculation and the isometry preserving the distinguished vector are due to S. Neshveyev and M. Yamashita, [*Drinfeld center and representation theory for monoidal categories*](https://arxiv.org/abs/1501.07390v3), Commun. Math. Phys. **345** (2016), 385–434, §§3.2 and 4.
+[Section 7.3](paper/boundary_preparation_center.tex#L630-L691) of the earlier preprint [*Boundary preparation and the center of a commuting-projector sector theory*](paper/boundary_preparation_center.pdf) derives the orthogonality relation (7.7) in finite coordinates. The abstract matrix-coefficient calculation and the isometry preserving the distinguished vector are due to S. Neshveyev and M. Yamashita, [*Drinfeld center and representation theory for monoidal categories*](https://arxiv.org/abs/1501.07390v3), Commun. Math. Phys. **345** (2016), 385–434, §§3.2 and 4.
 
 The key input from the lattice model is that the matrix coefficient of the physical wall equals the delta function at the tensor unit.
 
